@@ -1,0 +1,18 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    # Authentication URLs
+    path('signup/', views.signup_view, name='signup'),
+    path('login/', views.login_view, name='login'),
+    path('logout/', views.logout_view, name='logout'),
+    
+    # Seller product management
+    path('seller/products/', views.seller_products, name='seller_products'),
+    path('api/products/create/', views.create_product, name='create_product'),
+    path('api/products/<int:product_id>/update/', views.update_product, name='update_product'),
+    path('api/products/<int:product_id>/delete/', views.delete_product, name='delete_product'),
+    
+    # Home page
+    path('', views.home_view, name='home'),
+]

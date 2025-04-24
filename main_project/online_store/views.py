@@ -1,3 +1,154 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib.auth import authenticate, login, logout
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.http import JsonResponse
+from django.views.decorators.http import require_http_methods
+import json
+from .models import Product, Category
+from .forms import UserSignupForm, UserLoginForm
+from django.views.decorators.http import require_GET
 
-# Create your views here.
+# Authentication views
+def signup_view(request):
+    if request.method == 'POST':
+        form = UserSignupForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect('home')
+    else:
+        form = UserSignupForm()
+    return render(request, 'signup.html', {'form': form})
+
+def login_view(request):
+    if request.method == 'POST':
+        form = UserLoginForm(request.POST)
+        if form.is_valid():
+            username = form.cleaned_data['username']
+            password = form.cleaned_data['password']
+            user = authenticate(request, username=username, password=password)
+            if user is not None:
+                login(request, user)
+                return redirect('home')
+            else:
+                messages.error(request, 'Invalid username or password')
+    else:
+        form = UserLoginForm()
+    return render(request, 'login.html', {'form': form})
+
+def logout_view(request):
+    logout(request)
+    return redirect('login')
+
+def home_view(request):
+    products = Product.objects.all()
+    return render(request, 'home.html', {'products': products})
+
+# Seller product management
+@login_required
+def seller_products(request):
+    if not request.user.is_seller():
+        return redirect('home')
+    
+    products = Product.objects.filter(seller=request.user)
+    return render(request, 'seller_products.html', {'products': products})
+
+# API endpoint to create a new product
+@login_required
+@require_http_methods(["POST"])
+def create_product(request):
+    if not request.user.is_seller():
+        return JsonResponse({'error': 'Only sellers can create products'}, status=403)
+    
+    try:
+        data = json.loads(request.body)
+        category = Category.objects.get(id=data.get('category_id'))
+        
+        product = Product.objects.create(
+            seller=request.user,
+            name=data.get('name'),
+            description=data.get('description'),
+            price=data.get('price'),
+            category=category,
+            stock=data.get('stock', 0)
+        )
+        
+        return JsonResponse({
+            'id': product.id,
+            'name': product.name,
+            'price': str(product.price),
+            'success': True
+        })
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=400)
+
+# API endpoint to update a product
+@login_required
+@require_http_methods(["PUT"])
+def update_product(request, product_id):
+    if not request.user.is_seller():
+        return JsonResponse({'error': 'Only sellers can update products'}, status=403)
+    
+    try:
+        product = Product.objects.get(id=product_id, seller=request.user)
+        data = json.loads(request.body)
+        
+        product.name = data.get('name', product.name)
+        product.description = data.get('description', product.description)
+        product.price = data.get('price', product.price)
+        product.stock = data.get('stock', product.stock)
+        
+        if 'category_id' in data:
+            product.category = Category.objects.get(id=data.get('category_id'))
+        
+        product.save()
+        
+        return JsonResponse({
+            'id': product.id,
+            'name': product.name,
+            'price': str(product.price),
+            'success': True
+        })
+    except Product.DoesNotExist:
+        return JsonResponse({'error': 'Product not found'}, status=404)
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=400)
+
+# API endpoint to delete a product
+@login_required
+@require_http_methods(["DELETE"])
+def delete_product(request, product_id):
+    if not request.user.is_seller():
+        return JsonResponse({'error': 'Only sellers can delete products'}, status=403)
+    
+    try:
+        product = Product.objects.get(id=product_id, seller=request.user)
+        product.delete()
+        return JsonResponse({'success': True})
+    except Product.DoesNotExist:
+        return JsonResponse({'error': 'Product not found'}, status=404)
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=400)
+    
+@require_GET
+def get_products(request):
+    products = Product.objects.all().values('id', 'name', 'price', 'stock')
+    return JsonResponse(list(products), safe=False)
+
+@require_GET
+def get_product_detail(request, product_id):
+    try:
+        product = Product.objects.get(id=product_id)
+        data = {
+            'id': product.id,
+            'name': product.name,
+            'description': product.description,
+            'price': str(product.price),
+            'stock': product.stock,
+            'category': product.category.name if product.category else None,
+            'seller': product.seller.username
+        }
+        return JsonResponse(data)
+    except Product.DoesNotExist:
+        return JsonResponse({'error': 'Product not found'}, status=404)
