@@ -55,7 +55,7 @@ class Product(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
-    def str(self):
+    def __str__(self):
         return self.name
 
 class Order(models.Model):
@@ -74,7 +74,7 @@ class Order(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
-    def str(self):
+    def __str__(self):
         return f"Order #{self.id} by {self.buyer.username}"
 
 class OrderItem(models.Model):
@@ -83,7 +83,7 @@ class OrderItem(models.Model):
     quantity = models.PositiveIntegerField(default=1)
     price = models.DecimalField(max_digits=10, decimal_places=2)  # Price at time of purchase
 
-    def str(self):
+    def __str__(self):
         return f"{self.quantity} x {self.product.name}"
 
     @property
@@ -100,7 +100,7 @@ class CartItem(models.Model):
     class Meta:
         unique_together = ('buyer', 'product')
 
-    def str(self):
+    def __str__(self):
         return f"{self.quantity} x {self.product.name} in {self.buyer.username}'s cart"
 
     @property
