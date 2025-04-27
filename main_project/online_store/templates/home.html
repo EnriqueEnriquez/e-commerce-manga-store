@@ -24,12 +24,16 @@
 
 <div class="priceFilter" id="priceFilter" style="display: none;">
     Price Range:
-    PHP
-    <input type="number" placeholder="MIN">
-    - PHP
-    <input type="number" placeholder="MAX">
-    <button>FILTER</button>
-    <button>CLEAR</button>
+    <form method="GET" action="{% url 'price_filter' %}">
+        PHP
+        <input type="number" name="min" placeholder="MIN" value="{{ request.GET.min|default:'' }}">
+        - PHP
+        <input type="number" name="max" placeholder="MAX" value="{{ request.GET.max|default:'' }}">
+        <button type="submit">FILTER</button>
+        <a><button href="{% url 'price_filter' %}" type="submit">CLEAR</button></a>
+        
+    </form>
+    
 </div>
 
 <script>
@@ -47,45 +51,21 @@
 2. Store sa array tas loop this and display
 --> 
 <div class="dashboard">
+    {% for product in products %}
     <div class="card">
-        <img src="{% static 'resources/tgcf.png' %}">
+        {% if product.image %}
+        <img src="{{ product.image.url }}">
+        {% else %}
+        <img src="{% static 'resources/default.jpg' %}"> <!-- fallback image if no uploaded photo -->
+        {% endif %}
         <div class="card-body">
-            <p class="title">Heaven Official's Blessing</p>
-            <p class="price">PHP 100.00</p>
-            <a>View More</a>
+            <p class="title">{{ product.name }}</p>
+            <p class="price">PHP {{ product.price }}</p>
+            <a href="{% url 'product' %}">View More</a> 
         </div>
     </div>
-    <div class="card">
-        <img src="{% static 'resources/apothecary.png' %}">
-        <div class="card-body">
-            <p class="title">Apothecary Diaries</p>
-            <p class="price">PHP 100.00</p>
-            <a>View More</a>
-        </div>
-    </div>
-    <div class="card">
-        <img src="{% static 'resources/happymarriage.png' %}">
-        <div class="card-body">
-            <p class="title">My Happy Marriage</p>
-            <p class="price">PHP 100.00</p>
-            <a>View More</a>
-        </div>
-    </div>
-    <div class="card">
-        <img src="{% static 'resources/tgcf.png' %}">
-        <div class="card-body">
-            <p class="title">Filler</p>
-            <p class="price">PHP 100.00</p>
-            <a>View More</a>
-        </div>
-    </div>
-    <div class="card">
-        <img src="{% static 'resources/tgcf.png' %}">
-        <div class="card-body">
-            <p class="title">Fillerbut long just to see overflow</p>
-            <p class="price">PHP 100.00</p>
-            <a>View More</a>
-        </div>
-    </div>
+    {% empty %}
+    <p>No products available.</p>
+    {% endfor %}
 </div>
 {% endblock %}

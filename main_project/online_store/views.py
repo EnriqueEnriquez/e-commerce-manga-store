@@ -155,3 +155,26 @@ def get_product_detail(request, product_id):
     
 def product_view(request): 
     return render(request, 'product.html')
+
+def search_products(request):
+    query = request.GET.get('search')  
+    products = Product.objects.all()
+
+    if query:
+        products = products.filter(name__icontains=query)
+
+    return render(request, 'search.html', {'products': products, 'query': query})
+
+def price_filter(request):
+    min_price = request.GET.get('min')
+    max_price = request.GET.get('max')
+    products = Product.objects.all()
+
+    if min_price and max_price:
+        products = products.filter(price__gte=min_price, price__lte=max_price)
+    elif min_price:
+        products = products.filter(price__gte=min_price)
+    elif max_price:
+        products = products.filter(price__lte=max_price)
+
+    return render(request, 'home.html', {'products': products})
