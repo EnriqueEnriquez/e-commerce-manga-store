@@ -178,3 +178,6 @@ def price_filter(request):
         products = products.filter(price__lte=max_price)
 
     return render(request, 'home.html', {'products': products})
+
+def cart(request): 
+    return render(request, 'cart.html')

@@ -1,70 +1,99 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'css/cartstyle.css' %}" >
+    <link rel="stylesheet" href="{% static 'css/cartpage.css' %}">
     <title>KomikkuCove</title>
 </head>
 <body>
     <div class="cartpage-container">
+        <!-- Navbar in one line -->
         <nav class="cart-navbar">
-            <a href="">
-                <img class="arrow" src="{% static 'resources/left-arrow.svg'%}">
-            </a>
-            <p>Home</p>
-            <input type="search" name="search" placeholder="🔍︎ Search for a book"> <!--Goes back to home page and displays products based on search-->
-
-            <div class="username">G</div>
+            <div class="home-bar">
+                <a href="">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">
+                        <path class="icon" fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
+                      </svg>
+                </a>
+                <p>Home</p>
+            </div>
+            
+            <div class="search-username">
+                <input type="search" name="search" placeholder="🔍︎ Search for a book">
+                <div class="username">G</div>
+            </div>
+            
         </nav>
-        <div class="cart-table">
-            <!--insert table data here dynamically using django based on cart of the user-->
-            <p>Your Shopping Cart</p>
-            <table>
-                <tr>
-                    <th>Item</th>
-                    <th>Quantity</th>
-                    <th>Total</th>
-                </tr>
-                <tr>
-                    <td>
-                        <input type="checkout">
-                    </td> <!--If checked, the item will be included in the order total-->
-                    <td>
-                        <p>Product Name</p>
-                        <p>Product category</p> <!--Should dynamically display product category like for example: Shonen, Romance-->
-                    </td>
-                    <td>
-                        <button>-</button>
-                        <p>Quantity</p>
-                        <button>+</button>
-                    </td>
-                    <td>
-                        Price <!--Price based on the product-->
-                    </td>
-                    <td>
-                        <button>Delete</button>
-                    </td>
-                </tr>
-            </table>
+        
+        <!-- Tables side by side -->
+        <div class="tables-container">
+            <!-- Cart table (larger) -->
+            <div class="cart-table">
+                <p>Your Shopping Cart</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Select</th>
+                            <th>Item</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <input type="checkbox">
+                            </td>
+                            <td>
+                                <p>Product Name</p>
+                                <p>Product Category</p>
+                            </td>
+                            <td>
+                                <button>-</button>
+                                <span>Quantity</span>
+                                <button>+</button>
+                            </td>
+                            <td>
+                                Price
+                            </td>
+                            <td>
+                                <button>Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Checkout table (smaller) -->
+            <div class="checkout-table">
+                <p>Order Total</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Items</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Item Name</td>
+                            <td>Item subtotal</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th>Total Price</th>
+                            <td>P10000</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <button>Check Out</button>
+            </div>
         </div>
-        <div class="checkout-table">
-            <p>Order Total</p>
-            <table>
-                <tr>
-                    <th>Items</th>
-                    <th>Price</th>
-                </tr>
-                <tfoot>
-                    <tr>
-                        <th>Total Price</th>
-                        <td></td> 
-                    </tr>
-                </tfoot>
-            </table>
-            <button>Check Out</button>
-        </div>
-
     </div>
 </body>
 </html>
