@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/cartstyle.css' %}" >
+    <title>KomikkuCove</title>
+</head>
+<body>
+    <div class="cartpage-container">
+        <nav class="cart-navbar">
+            <a href="">
+                <img class="arrow" src="{% static 'resources/left-arrow.svg'%}">
+            </a>
+            <p>Home</p>
+            <input type="search" name="search" placeholder="🔍︎ Search for a book"> <!--Goes back to home page and displays products based on search-->
+
+            <div class="username">G</div>
+        </nav>
+        <div class="cart-table">
+            <!--insert table data here dynamically using django based on cart of the user-->
+            <p>Your Shopping Cart</p>
+            <table>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                </tr>
+                <tr>
+                    <td>
+                        <input type="checkout">
+                    </td> <!--If checked, the item will be included in the order total-->
+                    <td>
+                        <p>Product Name</p>
+                        <p>Product category</p> <!--Should dynamically display product category like for example: Shonen, Romance-->
+                    </td>
+                    <td>
+                        <button>-</button>
+                        <p>Quantity</p>
+                        <button>+</button>
+                    </td>
+                    <td>
+                        Price <!--Price based on the product-->
+                    </td>
+                    <td>
+                        <button>Delete</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="checkout-table">
+            <p>Order Total</p>
+            <table>
+                <tr>
+                    <th>Items</th>
+                    <th>Price</th>
+                </tr>
+                <tfoot>
+                    <tr>
+                        <th>Total Price</th>
+                        <td></td> 
+                    </tr>
+                </tfoot>
+            </table>
+            <button>Check Out</button>
+        </div>
+
+    </div>
+</body>
+</html>

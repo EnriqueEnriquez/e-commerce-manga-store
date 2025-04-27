@@ -1,0 +1,81 @@
+/* General Styling */
+body {
+    padding-top: 2vh;
+    background-color: #0D1321;
+    min-height: 100vh;
+    text-align: center;
+    align-items: center;
+    font-family: Arial;
+    color: #f0EBD8;
+}
+
+/* Header Styling */
+header {
+    max-height: 100px;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    padding: 10px; 
+}
+
+.logo {
+    max-height: 80px; 
+    width: auto; 
+    margin-right: 10px;
+}
+
+.container {
+    max-width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Registration Styling */
+.register {
+    width: 60%;
+    padding: 20px;
+    font-size: calc(10px + 4vmin);
+}
+
+.input-group {
+    padding: 10px;
+}
+
+#showPassword{
+    font-size: calc(2px + 2vmin);
+    cursor: default;
+}
+
+#redirect {
+    color: #ac4647;
+    font-size: calc(3px + 3vmin);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+#redirect:hover{
+    color: #748CAB;
+    text-decoration: underline;
+}
+
+button {
+    background-color: #531516;
+    margin: 5px;
+    height: 8vmin;
+    width: 24vmin;
+    text-align: center;
+    font-size: calc(5px + 3vmin);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #748CAB !important;
+}

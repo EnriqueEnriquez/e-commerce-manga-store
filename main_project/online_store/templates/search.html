@@ -1,0 +1,74 @@
+{% extends "buyerbase.html" %}
+{% load static %}
+
+{% block content %}
+<div class="search">
+    <div class="search-filter">
+        <h1><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-funnel" viewBox="0 0 16 16">
+            <path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5zm1 .5v1.308l4.372 4.858A.5.5 0 0 1 7 8.5v5.306l2-.666V8.5a.5.5 0 0 1 .128-.334L13.5 3.308V2z"/>
+        </svg>
+        Search Filter</h1>
+        <h3>By Category</h3>
+        <div class="checkbox-group">
+            <label><input type="checkbox"> Comedy</label>
+            <label><input type="checkbox"> Romance</label>
+            <label><input type="checkbox"> Action</label>
+            <label><input type="checkbox"> Sci-Fi</label>
+        </div>
+        <br><h3>Price Range</h3>
+        <span>
+            PHP
+            <input class="price-filter" type="number" placeholder="MIN">
+            - PHP
+            <input class="price-filter" type="number" placeholder="MAX">
+        </span>
+        <button>FILTER</button>
+        <button>CLEAR</button>
+    </div>
+    <div class="search-results">
+        <div>Searching for "<span class="search-input">Apothecary Diaries</span>"</div>
+        <div class="search-cards">
+            <div class="card">
+                <img src="{% static 'resources/tgcf.png' %}">
+                <div class="card-body">
+                    <p class="title">Heaven Official's Blessing</p>
+                    <p class="price">PHP 100.00</p>
+                    <a>View More</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="{% static 'resources/tgcf.png' %}">
+                <div class="card-body">
+                    <p class="title">Heaven Official's Blessing</p>
+                    <p class="price">PHP 100.00</p>
+                    <a>View More</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="{% static 'resources/tgcf.png' %}">
+                <div class="card-body">
+                    <p class="title">Heaven Official's Blessing</p>
+                    <p class="price">PHP 100.00</p>
+                    <a>View More</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="{% static 'resources/tgcf.png' %}">
+                <div class="card-body">
+                    <p class="title">Heaven Official's Blessing</p>
+                    <p class="price">PHP 100.00</p>
+                    <a>View More</a>
+                </div>
+            </div>
+            <div class="card">
+                <img src="{% static 'resources/tgcf.png' %}">
+                <div class="card-body">
+                    <p class="title">Heaven Official's Blessing</p>
+                    <p class="price">PHP 100.00</p>
+                    <a>View More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "loginbase.html" %}
+{% block content %}
+<div class="register">
+    <h2>R E G I S T E R</h2>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <!--Input Full Name-->
+        <div class="input-group">
+            <span class="input-group-text">
+                <span class="material-symbols-outlined">
+                    person
+                </span>
+            </span>
+            <input type="text" name="first_name" class="form-control" placeholder="First Name" required>
+            <input type="text" name="last_name" class="form-control" placeholder="Last Name" required>
+        </div>
+        <!--Input Birthday-->
+        <div class="input-group">
+            <span class="input-group-text">
+                <span class="material-symbols-outlined">
+                    cake
+                </span>
+            </span>
+            <input type="number" name="month" class="form-control" placeholder="Month" min="1" max="12" required>
+            <input type="number" name="day" class="form-control" placeholder="Day" min="1" max="31" required>
+            <input type="number" name="year" class="form-control" placeholder="Year" min="1900" max="2025" required>
+        </div>
+        <!--Input Email-->
+        <div class="input-group">
+            <span class="input-group-text">
+                <span class="material-symbols-outlined">
+                    mail
+                </span>
+            </span>
+            <input type="email" name="email" class="form-control" placeholder="name@example.com" required>
+        </div>
+        <!--Input Password-->
+        <div class="input-group">
+            <span class="input-group-text">
+                <span class="material-symbols-outlined">
+                    lock
+                </span>
+            </span>
+            <input type="password" name="password" class="form-control" id="userPassword" placeholder="Enter your password" required>
+        </div>
+        <span id="showPassword"><input type="checkbox" onclick="showPassword()"> Show Password </span>
+        <br>
+        <button type="submit">Sign up</button>
+    </form>
+    <a id="redirect" href="{% url 'login' %}">Already a member? Log in here</a>
+</div>
+
+<script>
+    function showPassword() {
+        var passwordField = document.getElementById("userPassword");
+        passwordField.type = (passwordField.type === "password" ? "text":"password")
+    }
+</script>
+
+{% if error %}
+<script>
+    alert("{{ error }}");
+</script>
+{% endif %}
+
+{% endblock %}

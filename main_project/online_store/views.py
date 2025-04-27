@@ -19,7 +19,7 @@ def signup_view(request):
             return redirect('home')
     else:
         form = UserSignupForm()
-    return render(request, 'signup.html', {'form': form})
+    return render(request, 'register.html', {'form': form})
 
 def login_view(request):
     if request.method == 'POST':

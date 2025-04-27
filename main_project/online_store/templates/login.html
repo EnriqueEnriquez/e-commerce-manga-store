@@ -1,125 +1,43 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Login</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 500px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
-        }
-        input {
-            width: 100%;
-            padding: 8px;
-            box-sizing: border-box;
-        }
-        button {
-            background-color: #4CAF50;
-            color: white;
-            padding: 10px 15px;
-            border: none;
-            cursor: pointer;
-        }
-        .messages {
-            color: red;
-            margin-bottom: 15px;
-        }
-    </style>
-</head>
-<body>
-    <h1>Login</h1>
-    
-    {% if messages %}
-    <div class="messages">
-        {% for message in messages %}
-        <p>{{ message }}</p>
-        {% endfor %}
-    </div>
-    {% endif %}
-    
-    <form method="post">
+{% extends "loginbase.html" %}
+{% block content %}
+<div class="register">
+    <h2>L O G I N</h2>
+    <form method="POST">
         {% csrf_token %}
-        <div class="form-group">
-            <label for="id_username">Username:</label>
-            {{ form.username }}
+        <!--Input Email-->
+        <div class="input-group">
+            <span class="input-group-text">
+                <span class="material-symbols-outlined">
+                    mail
+                </span>
+            </span>
+            <input type="email" name="email" class="form-control" placeholder="name@example.com" required>
         </div>
-        <div class="form-group">
-            <label for="id_password">Password:</label>
-            {{ form.password }}
+        <!--Input Password-->
+        <div class="input-group">
+            <span class="input-group-text">
+                <span class="material-symbols-outlined">
+                    lock
+                </span>
+            </span>
+            <input type="password" name="password" class="form-control" id="userPassword" placeholder="Enter your password" required>
         </div>
+        <span id="showPassword"><input type="checkbox" onclick="showPassword()"> Show Password </span><br>
         <button type="submit">Login</button>
     </form>
-    
-    <p>Don't have an account? <a href="{% url 'signup' %}">Sign up</a></p>
-</body>
-</html><!DOCTYPE html>
-<html>
-<head>
-    <title>Login</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 500px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        label {
-            display: block;
-            margin-bottom: 5px;
-        }
-        input {
-            width: 100%;
-            padding: 8px;
-            box-sizing: border-box;
-        }
-        button {
-            background-color: #4CAF50;
-            color: white;
-            padding: 10px 15px;
-            border: none;
-            cursor: pointer;
-        }
-        .messages {
-            color: red;
-            margin-bottom: 15px;
-        }
-    </style>
-</head>
-<body>
-    <h1>Login</h1>
-    
-    {% if messages %}
-    <div class="messages">
-        {% for message in messages %}
-        <p>{{ message }}</p>
-        {% endfor %}
-    </div>
-    {% endif %}
-    
-    <form method="post">
-        {% csrf_token %}
-        <div class="form-group">
-            <label for="id_username">Username:</label>
-            {{ form.username }}
-        </div>
-        <div class="form-group">
-            <label for="id_password">Password:</label>
-            {{ form.password }}
-        </div>
-        <button type="submit">Login</button>
-    </form>
-    
-    <p>Don't have an account? <a href="{% url 'signup' %}">Sign up</a></p>
-</body>
-</html>
+    <a id="redirect" href="{% url 'register' %}">Not yet a member? Sign up here</a>
+</div>
+
+<script>
+    function showPassword() {
+        var passwordField = document.getElementById("userPassword");
+        passwordField.type = (passwordField.type === "password" ? "text":"password")
+    }
+</script>
+
+{% if error %}
+<script>
+    alert("{{ error }}");
+</script>
+{% endif %}
+{% endblock %}
