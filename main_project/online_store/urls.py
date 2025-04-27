@@ -15,4 +15,5 @@ urlpatterns = [
     
     # Home page
     path('', views.home_view, name='home'),
+    path('product/', views.product_view, name='product')
 ]

@@ -152,3 +152,6 @@ def get_product_detail(request, product_id):
         return JsonResponse(data)
     except Product.DoesNotExist:
         return JsonResponse({'error': 'Product not found'}, status=404)
+    
+def product_view(request): 
+    return render(request, 'product.html')
