@@ -14,8 +14,8 @@ urlpatterns = [
     path('api/products/<int:product_id>/delete/', views.delete_product, name='delete_product'),
     
     # Home page
-    path('', views.home_view, name='home'),
-    path('product/', views.product_view, name='product'), 
+    path('', views.home_view, name='home'), 
+    path('product/<int:id>/', views.product_view, name='product'),
     path('search/', views.search_products, name='search'), 
     path('price_filter/', views.price_filter, name='price_filter'), 
     path('cart/', views.cart, name='cart')

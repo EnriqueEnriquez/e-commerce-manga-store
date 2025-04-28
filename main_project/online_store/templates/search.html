@@ -39,7 +39,7 @@
                 <div class="card-body">
                     <p class="title">{{ product.name }}</p>
                     <p class="price">PHP {{ product.price }}</p>
-                    <a href="{% url 'product' %}">View More</a> 
+                    <a href="{% url 'product' product.id %}">View More</a> 
                 </div>
             </div>
             {% endfor %}

@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -153,8 +153,10 @@ def get_product_detail(request, product_id):
     except Product.DoesNotExist:
         return JsonResponse({'error': 'Product not found'}, status=404)
     
-def product_view(request): 
-    return render(request, 'product.html')
+def product_view(request, id):
+    product = get_object_or_404(Product, id=id)
+    return render(request, 'product.html', {'product': product})
+
 
 def search_products(request):
     query = request.GET.get('search')  
