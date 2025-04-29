@@ -8,7 +8,7 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
         <link rel="stylesheet" href="{% static 'css/buyerstyle.css' %}" >
         <link rel="icon" href="{% static 'resources/icon.png' %}">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=shopping_bag" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=shopping_bag, keyboard_control_key" />
         <title>KomikkuCove</title>
     </head>
     <body>
@@ -38,6 +38,27 @@
             </a>
             <div class="username">G</div>
         </nav>
+        <span class="material-symbols-outlined" onclick="topFunction()" id="topButton" title="Go to top">
+            keyboard_arrow_up
+        </span>
+        
+        <script>
+            let topButton = document.getElementById("topButton");
+            window.onscroll = function() {scrollFunction()};
+    
+            function scrollFunction() {
+                if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                    topButton.style.display = "block";
+                } else {
+                    topButton.style.display = "none";
+                }
+            }
+    
+            function topFunction() {
+                document.body.scrollTop = 0;
+                document.documentElement.scrollTop = 0;
+            }
+        </script>
         {% block content %} {% endblock %}
     </body>
 </html>
