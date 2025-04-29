@@ -5,16 +5,14 @@
 <div class="ads">
     <img src="{% static 'resources/welcome.png' %}">
 </div>
+<!--Category Filtering-->
 <div class="categories">
-    <button>Comedy</button>
-    <button>Romance</button>
-    <button>Action</button>
-    <button>Sci-Fi</button>
+    <button class="category-button" data-category="Light-Novels">Light Novels</button>
+    <button class="category-button" data-category="Manga">Manga</button>
+    <button class="category-button" data-category="Manhwa">Manhwa</button>
+    <button class="category-button" data-category="General">General</button>
 </div>
-<!--
-1. If no input, show all
-2. Tas range stuff
--->
+<!--Price Filtering-->
 <button id="filterButton" class="filterButton">
     <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-funnel" viewBox="0 0 16 16">
         <path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5zm1 .5v1.308l4.372 4.858A.5.5 0 0 1 7 8.5v5.306l2-.666V8.5a.5.5 0 0 1 .128-.334L13.5 3.308V2z"/>
@@ -30,10 +28,8 @@
         - PHP
         <input type="number" name="max" placeholder="MAX" value="{{ request.GET.max|default:'' }}">
         <button type="submit">FILTER</button>
-        <button type="button" id="clearButton">CLEAR</button>
-        
-    </form>
-    
+        <button type="button" id="clearButton">CLEAR</button> 
+    </form>  
 </div>
 
 <script>
@@ -55,13 +51,10 @@
         this.closest('form').submit();
     });
 </script>
-<!--
-1. Retrieve all items info (photo, name, price) 
-2. Store sa array tas loop this and display
---> 
+
 <div class="dashboard">
     {% for product in products %}
-    <div class="card">
+    <div class="card" data-category="{{ product.category }}">
         {% if product.image %}
         <img src="{{ product.image.url }}">
         {% else %}
@@ -77,4 +70,43 @@
     <p>No products available.</p>
     {% endfor %}
 </div>
+
+<script>
+    const categoryButtons = document.querySelectorAll('.category-button');
+    const productCards = document.querySelectorAll('.card');
+
+    const selectedCategories = new Set();
+
+    categoryButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const category = button.getAttribute('data-category');
+            button.classList.toggle('selected');
+
+            if (selectedCategories.has(category)) {
+                selectedCategories.delete(category);
+            } else {
+                selectedCategories.add(category);
+            }
+
+            filterProducts();
+        });
+    });
+
+    function filterProducts() {
+        if (selectedCategories.size === 0) {
+            productCards.forEach(card => card.style.display = 'block');
+            return;
+        }
+
+        productCards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+            if (selectedCategories.has(cardCategory)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+</script>
+
 {% endblock %}
