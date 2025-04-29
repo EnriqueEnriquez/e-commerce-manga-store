@@ -30,7 +30,7 @@
         - PHP
         <input type="number" name="max" placeholder="MAX" value="{{ request.GET.max|default:'' }}">
         <button type="submit">FILTER</button>
-        <a><button href="{% url 'price_filter' %}" type="submit">CLEAR</button></a>
+        <button type="button" id="clearButton">CLEAR</button>
         
     </form>
     
@@ -44,6 +44,15 @@
         } else {
             priceFilter.style.display = 'none'; // Hide the price filter
         }
+    });
+
+    document.getElementById('clearButton').addEventListener('click', function() {
+        // Clear the input fields
+        document.querySelector('input[name="min"]').value = '';
+        document.querySelector('input[name="max"]').value = '';
+
+        // Submit the form to refresh the page without filters
+        this.closest('form').submit();
     });
 </script>
 <!--

@@ -9,21 +9,26 @@
         </svg>
         Search Filter</h1>
         <h3>By Category</h3>
-        <div class="checkbox-group">
-            <label><input type="checkbox"> Comedy</label>
-            <label><input type="checkbox"> Romance</label>
-            <label><input type="checkbox"> Action</label>
-            <label><input type="checkbox"> Sci-Fi</label>
-        </div>
-        <br><h3>Price Range</h3>
-        <span>
-            PHP
-            <input class="price-filter" type="number" placeholder="MIN">
-            - PHP
-            <input class="price-filter" type="number" placeholder="MAX">
-        </span>
-        <button>FILTER</button>
-        <button>CLEAR</button>
+        <form method="GET" action="{% url 'search' %}" id="search-form">
+            <input type="hidden" name="search" value="{{ query }}">
+
+            <div class="checkbox-group">
+                {% for category in categories %}
+                <label><input type="checkbox" name="category" value="{{ category.name }}" {% if category.name in selected_categories %} checked {% endif %}> {{ category.name }}</label>
+                {% endfor %}
+            </div>
+
+            <br>
+            <h3>Price Range</h3>
+            <span>
+                PHP
+                <input class="price-filter" type="number" name="min_price" placeholder="MIN" value="{{ request.GET.min_price }}">
+                - PHP
+                <input class="price-filter" type="number" name="max_price" placeholder="MAX" value="{{ request.GET.max_price }}">
+            </span>
+            <button type="submit">FILTER</button>
+            <button type="button" id="clear-button">CLEAR</button>
+        </form>
     </div>
     <div class="search-results">
         <div>Searching for "<span class="search-input">{{ query }}</span>"</div>
@@ -49,4 +54,11 @@
         </div>
     </div>
 </div>
+
+<script>
+    document.getElementById('clear-button').addEventListener('click', function() {
+        window.location.href = "{% url 'search' %}?search={{ query|urlencode }}"
+    });
+</script>
 {% endblock %}
+
