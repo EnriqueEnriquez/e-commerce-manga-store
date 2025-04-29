@@ -7,10 +7,10 @@
 </div>
 <!--Category Filtering-->
 <div class="categories">
-    <button class="category-button" data-category="Light-Novels">Light Novels</button>
-    <button class="category-button" data-category="Manga">Manga</button>
-    <button class="category-button" data-category="Manhwa">Manhwa</button>
-    <button class="category-button" data-category="General">General</button>
+    <button class="category-button" data-category="Romance">Romance</button>
+    <button class="category-button" data-category="Action">Action</button>
+    <button class="category-button" data-category="Sci-Fi">Sci-Fi</button>
+    <button class="category-button" data-category="Others">Others</button>
 </div>
 <!--Price Filtering-->
 <button id="filterButton" class="filterButton">
@@ -100,7 +100,7 @@
 
         productCards.forEach(card => {
             const cardCategory = card.getAttribute('data-category');
-            if (selectedCategories.has(cardCategory)) {
+            if (selectedCategories.has(cardCategory) || (cardCategory !== "Romance" && cardCategory !== "Action" && cardCategory !== "Sci-Fi" && selectedCategories.has("Others"))) {
                 card.style.display = 'block';
             } else {
                 card.style.display = 'none';
