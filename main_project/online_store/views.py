@@ -8,8 +8,17 @@ import json
 from .models import Product, Category
 from .forms import UserSignupForm, UserLoginForm
 from django.views.decorators.http import require_GET
+from django.shortcuts import redirect
+
 
 # Authentication views
+def root_redirect(request):
+    if request.user.is_authenticated:
+        return redirect('home')
+    else:
+        return redirect('login')
+
+
 def signup_view(request):
     if request.method == 'POST':
         form = UserSignupForm(request.POST)

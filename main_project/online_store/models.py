@@ -1,17 +1,17 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 
-# Create your models here.
-# eto na po
-
 class User(AbstractUser):
     USER_TYPE_CHOICES = [
         ('BUYER', 'Buyer'),
         ('SELLER', 'Seller'),
     ]
 
-    user_type = models.CharField(max_length=10, choices=USER_TYPE_CHOICES)
-    phone_number = models.CharField(max_length=15, blank=True)
+    user_type = models.CharField(max_length=10, choices=USER_TYPE_CHOICES, default='BUYER')
+    phone_number = models.CharField(max_length=15, blank=True, null=True)
+    birth_month = models.IntegerField(null=True, blank=True)
+    birth_day = models.IntegerField(null=True, blank=True)
+    birth_year = models.IntegerField(null=True, blank=True)
 
     groups = models.ManyToManyField(
         'auth.Group',
@@ -82,7 +82,7 @@ class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField(default=1)
-    price = models.DecimalField(max_digits=10, decimal_places=2)  # Price at time of purchase
+    price = models.DecimalField(max_digits=10, decimal_places=2)  
 
     def __str__(self):
         return f"{self.quantity} x {self.product.name}"
