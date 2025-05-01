@@ -18,16 +18,41 @@
         <p class="author">Author: {{ product.author }}</p>
         <p class="stock">Stock: {{ product.stock }}</p>
         <p class="price">PHP {{ product.price }}</p>
-        <div class="quantity">Quantity:
-            <div class="quantity-control">
-                <button>-</button>
-                <input type="number" placeholder="0">
-                <button>+</button>
-            </div>
-        </div>
         
-        <button class="cart"> ADD TO CART </button>
+        <form method="post" action="{% url 'add_to_cart' %}">
+            {% csrf_token %}
+            <input type="hidden" name="product_id" value="{{ product.id }}">
+            <div class="quantity">Quantity:
+                <div class="quantity-control">
+                    <button type="button" id="decrease-button">-</button>
+                    <input type="number" id="quantity-input" name="quantity" min="1" value="1" onKeyDown="return false">
+                    <button type="button" id="increase-button">+</button>
+                </div>
+            </div>
+            
+            <button type="submit" class="cart"> ADD TO CART </button>
+        </form>
+        
     </div>
 </div>
+
+<script>
+    const decreaseButton = document.getElementById('decrease-button'); 
+    const increaseButton = document.getElementById('increase-button'); 
+    const quantityInput = document.getElementById('quantity-input'); 
+
+    decreaseButton.addEventListener('click', () => {
+        let currentValue = parseInt(quantityInput.value); 
+        if (currentValue > 1) {
+            quantityInput.value = currentValue - 1; 
+        }
+    }); 
+
+    increaseButton.addEventListener('click', () => {
+        let currentValue = parseInt(quantityInput.value); 
+        quantityInput.value = currentValue + 1; 
+    }); 
+
+</script>
 
 {% endblock %}

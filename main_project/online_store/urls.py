@@ -19,5 +19,11 @@ urlpatterns = [
     path('product/<int:id>/', views.product_view, name='product'),
     path('search/', views.search_products, name='search'), 
     path('price_filter/', views.price_filter, name='price_filter'), 
-    path('cart/', views.cart, name='cart')
+    
+    # Cart
+    path('cart/', views.cart_view, name='cart'), 
+    path('cart/update/<int:cart_item_id>/<str:action>/', views.update_cart_item, name='update_cart_item'),
+    path('cart/delete/<int:cart_item_id>/', views.delete_cart_item, name='delete_cart_item'),
+    path('add_to_cart/', views.add_cart, name="add_to_cart")
+
 ]

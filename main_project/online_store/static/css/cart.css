@@ -37,6 +37,10 @@ body {
     fill: white;
 }
 
+.row-image {
+    width: 50px;
+}
+
 .cart-navbar p {
     margin-right: 20px;
     font-weight: bold;
@@ -52,6 +56,33 @@ body {
     height: fit-content;
     color: white;
     font-size: 2.5vmin;
+}
+
+.quantity-control {
+    height: 30px;
+    background-color: #531516;
+    border: 2px solid #531516;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 10px;
+}
+
+.quantity-control p {
+    width: 50px;
+    text-align: center;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: white;
+}
+
+.quantity-control button{
+    cursor: pointer;
+    background-color: #0D1321;
+    border: none;
+    color: white;
+    width: 30px;
+    height: 25px;
 }
 
 .home-bar {
@@ -123,17 +154,11 @@ td, th {
     padding: 8px;
 }
 
-tr:nth-child(even) {
-    background-color: #f2f2f2;
+table tr {
+    background-color: #1a1a2e; 
 }
 
 /* Quantity controls */
-td button {
-    padding: 2px 8px;
-    background-color: #f8f9fa;
-    border: 1px solid #ddd;
-    cursor: pointer;
-}
 
 /* Checkout button */
 .checkout-table button {
@@ -152,14 +177,23 @@ td button {
 }
 
 /* Delete button */
-td button:last-child {
+.delete-container {
+    text-align: center;
+}
+
+.delete-button {
     background-color: #dc3545;
     color: white;
     border: none;
     padding: 5px 10px;
     border-radius: 3px;
+    cursor: pointer;
 }
 
-td button:last-child:hover {
+.delete-button:hover {
     background-color: #c82333;
+}
+
+.trash-icon {
+    fill: white; 
 }

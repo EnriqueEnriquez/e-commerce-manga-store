@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'css/cartpage.css' %}">
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
     <title>KomikkuCove</title>
 </head>
 <body>
@@ -13,7 +13,7 @@
         <!-- Navbar in one line -->
         <nav class="cart-navbar">
             <div class="home-bar">
-                <a href="">
+                <a href="{% url 'home' %}">
                     <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-arrow-left" viewBox="0 0 16 16">
                         <path class="icon" fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
                       </svg>
@@ -22,7 +22,9 @@
             </div>
             
             <div class="search-username">
-                <input type="search" name="search" placeholder="🔍︎ Search for a book">
+                <form method="GET" action="{% url 'search' %}">
+                    <input type="search" name="search" placeholder="🔍︎ Search for a book">
+                </form>
                 <div class="username">G</div>
             </div>
             
@@ -33,65 +35,91 @@
             <!-- Cart table (larger) -->
             <div class="cart-table">
                 <p>Your Shopping Cart</p>
+                {% if cart_items %}
                 <table>
                     <thead>
                         <tr>
-                            <th>Select</th>
+                            <th>Preview</th>
                             <th>Item</th>
                             <th>Quantity</th>
                             <th>Total</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
+                    
                     <tbody>
+                        {% for item in cart_items %}
                         <tr>
                             <td>
-                                <input type="checkbox">
+                                {% if item.product.image %}
+                                <img class="row-image" src="{{ item.product.image.url }}">
+                                {% else %}
+                                <img class="row-image" src="{% static 'resources/default.jpg' %}">
+                                {% endif %}
                             </td>
                             <td>
-                                <p>Product Name</p>
-                                <p>Product Category</p>
+                                <p>{{ item.product.name }}</p>
                             </td>
                             <td>
-                                <button>-</button>
-                                <span>Quantity</span>
-                                <button>+</button>
+                                <div class="quantity-control">
+                                    <form method="post" action="{% url 'update_cart_item' item.id 'decrease' %}">
+                                        {% csrf_token %}
+                                        <button type="submit">-</button>
+                                    </form>
+                                    
+                                    <p>{{item.quantity}}</p>
+
+                                    <form method="post" action="{% url 'update_cart_item' item.id 'increase' %}">
+                                        {% csrf_token %}
+                                        <button type="submit">+</button>
+                                    </form>
+                                    
+                                </div>
                             </td>
                             <td>
-                                Price
+                                {{ item.subtotal }}
                             </td>
-                            <td>
-                                <button>Delete</button>
+                            <td class="delete-container">
+                                <form method="post" action="{% url 'delete_cart_item' item.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="delete-button">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+                                            <path class="trash-icon" d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+                                            <path class= "trash-icon"d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+                                        </svg>
+                                    </button>
+                                </form>
                             </td>
                         </tr>
+                        {% endfor %}
                     </tbody>
+
                 </table>
+                {% else %}
+                <h2>Your cart is empty!</h2>
+                {% endif %}
             </div>
             
             <!-- Checkout table (smaller) -->
             <div class="checkout-table">
                 <p>Order Total</p>
                 <table>
-                    <thead>
-                        <tr>
-                            <th>Items</th>
-                            <th>Price</th>
-                        </tr>
-                    </thead>
                     <tbody>
                         <tr>
-                            <td>Item Name</td>
-                            <td>Item subtotal</td>
+                            <td>Total Quantity: </td>
+                            <td>{{ total_quantity }}</td>
                         </tr>
                     </tbody>
                     <tfoot>
                         <tr>
                             <th>Total Price</th>
-                            <td>P10000</td>
+                            <td>P{{ total_price }}</td>
                         </tr>
                     </tfoot>
                 </table>
-                <button>Check Out</button>
+                <form>
+                    <button>Check Out</button>
+                </form>
             </div>
         </div>
     </div>

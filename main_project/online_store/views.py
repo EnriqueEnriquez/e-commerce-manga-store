@@ -5,7 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 import json
-from .models import Product, Category
+from .models import Product, Category, CartItem
 from .forms import UserSignupForm, UserLoginForm
 from django.views.decorators.http import require_GET
 from django.shortcuts import redirect
@@ -50,6 +50,7 @@ def logout_view(request):
     logout(request)
     return redirect('login')
 
+@login_required
 def home_view(request):
     products = Product.objects.all()
     return render(request, 'home.html', {'products': products})
@@ -161,12 +162,13 @@ def get_product_detail(request, product_id):
         return JsonResponse(data)
     except Product.DoesNotExist:
         return JsonResponse({'error': 'Product not found'}, status=404)
-    
+
+@login_required   
 def product_view(request, id):
     product = get_object_or_404(Product, id=id)
     return render(request, 'product.html', {'product': product})
 
-
+@login_required
 def search_products(request):
     query = request.GET.get('search') 
     selected_categories = request.GET.getlist('category')
@@ -190,6 +192,7 @@ def search_products(request):
 
     return render(request, 'search.html', {'products': products, 'query': query, 'categories': categories, 'selected_categories': selected_categories, 'min_price':min_price, 'max_price': max_price})
 
+@login_required
 def price_filter(request):
     min_price = request.GET.get('min')
     max_price = request.GET.get('max')
@@ -204,5 +207,59 @@ def price_filter(request):
 
     return render(request, 'home.html', {'products': products})
 
-def cart(request): 
-    return render(request, 'cart.html')
+# ---- Cart ----
+@login_required
+def cart_view(request): 
+    cart_items = CartItem.objects.filter(buyer=request.user)
+
+    total_quantity = sum(item.quantity for item in cart_items)
+    total_price = sum(item.subtotal for item in cart_items)
+
+    context = {
+        'cart_items' : cart_items, 
+        'total_quantity' : total_quantity, 
+        'total_price' : total_price
+    }
+
+    return render(request, 'cart.html', context)
+
+def add_cart(request):
+    if request.method == 'POST': 
+        product_id = request.POST.get('product_id')
+        quantity = int(request.POST.get('quantity'))
+
+        product = get_object_or_404(Product, id=product_id)
+
+        cart_item, created = CartItem.objects.get_or_create(
+            buyer=request.user, 
+            product=product, 
+            defaults={'quantity': quantity}
+        )
+
+        if not created: 
+            cart_item.quantity += quantity
+            cart_item.save()
+
+        return redirect('cart')
+
+@login_required
+def update_cart_item(request, cart_item_id, action): 
+    cart_item = get_object_or_404(CartItem, id=cart_item_id, buyer=request.user)
+
+    if action == 'increase': 
+        cart_item.quantity += 1
+    elif action == 'decrease': 
+        if cart_item.quantity > 1: 
+            cart_item.quantity -= 1
+        else: 
+            cart_item.delete()
+            return redirect('cart')
+        
+    cart_item.save()
+    return redirect('cart')
+        
+@login_required
+def delete_cart_item(request, cart_item_id): 
+    cart_item = get_object_or_404(CartItem, id=cart_item_id, buyer=request.user)
+    cart_item.delete()
+    return redirect('cart')
