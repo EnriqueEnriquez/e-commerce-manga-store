@@ -1,0 +1,10 @@
+{% extends "buyerbase.html" %}
+{% load static %}
+
+{% block content %}
+<div class="success-container">
+    <h1>Thank you for your purchase!</h1>
+    <p>Your order has been placed successfully.</p>
+    <a href="{% url 'home' %}">Return to Home</a>
+</div>
+{% endblock %}

@@ -68,6 +68,7 @@ body {
 }
 
 .quantity-control p {
+    margin: 0;
     width: 50px;
     text-align: center;
     background-color: transparent;
@@ -101,7 +102,7 @@ body {
     justify-content: flex-end;
 }
 
-.username {
+.dropdown {
     width: 35px;
     height: 35px;
     color: white;
@@ -111,6 +112,52 @@ body {
     border-radius: 50%;
     font-weight: bold;
     font-size: 4.5vmin;
+}
+
+.dropdown button {
+    margin: 0;
+    padding: 0;
+}
+
+.cart-navbar .dropdown-toggle{
+    white-space: nowrap;
+    background-color: transparent;
+    border: none;
+    margin-top: 5px;
+    width: 60px;
+    margin-top: 12px;
+    margin-bottom: 15px;
+}
+
+
+.cart-navbar .dropdown-toggle:hover {
+    background-color: transparent;
+}
+
+.cart-navbar .dropdown-toggle::after{
+    display: none;
+}
+
+.cart-navbar .dropdown-menu{
+    background-color: #22262c;
+}
+
+.cart-navbar .dropdown-item{
+    width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: default;
+    background-color: #22262c;
+    font-size:18px;
+}
+
+.cart-navbar #logout{
+    color: white;
+}
+
+.cart-navbar #logout:hover {
+    cursor: pointer;
+    background-color: #2b3038;
 }
 
 /* Tables container */

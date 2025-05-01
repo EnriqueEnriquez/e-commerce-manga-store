@@ -5,7 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 import json
-from .models import Product, Category, CartItem
+from .models import Product, Category, CartItem, Order, OrderItem
 from .forms import UserSignupForm, UserLoginForm
 from django.views.decorators.http import require_GET
 from django.shortcuts import redirect
@@ -223,6 +223,7 @@ def cart_view(request):
 
     return render(request, 'cart.html', context)
 
+@login_required
 def add_cart(request):
     if request.method == 'POST': 
         product_id = request.POST.get('product_id')
@@ -263,3 +264,52 @@ def delete_cart_item(request, cart_item_id):
     cart_item = get_object_or_404(CartItem, id=cart_item_id, buyer=request.user)
     cart_item.delete()
     return redirect('cart')
+
+# --- Checkout ---
+
+@login_required
+def checkout(request): 
+    cart_items = CartItem.objects.filter(buyer=request.user)
+
+    if not cart_items.exists():
+        return redirect('cart')
+    
+    total_price = sum(item.subtotal for item in cart_items)
+    total_quantity = sum(item.quantity for item in cart_items)
+
+    context = {
+        'cart_items': cart_items,
+        'total_price': total_price,
+        'total_quantity': total_quantity,
+    }
+    return render(request, 'checkout.html', context)
+
+def confirm_purchase(request): 
+    if request.method == 'POST': 
+        cart_items = CartItem.objects.filter(buyer=request.user)
+
+        if not cart_items.exists():
+            return redirect('cart')
+        
+        order = Order.objects.create(
+            buyer=request.user, 
+            total_amount = sum(item.subtotal for item in cart_items), 
+            shipping_address = 'Unknown'
+        )
+
+        for item in cart_items: 
+            OrderItem.objects.create(
+                order=order, 
+                product= item.product, 
+                quantity = item.quantity,
+                price = item.product.price
+            )
+
+        cart_items.delete()
+
+        return redirect('order_success')
+    
+    return redirect('checkout')
+        
+def order_success(request):
+    return render(request, 'order_success.html')
