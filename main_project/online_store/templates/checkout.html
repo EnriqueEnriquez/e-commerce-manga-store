@@ -3,31 +3,209 @@
 
 {% block content %}
 <div class="checkout-container">
-    <h1>Checkout</h1>
-    <table>
-        <thead>
-            <tr>
-                <th>Product</th>
-                <th>Quantity</th>
-                <th>Subtotal</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for item in cart_items %}
-            <tr>
-                <td>{{ item.product.name }}</td>
-                <td>{{item.quantity}}</td>
-                <td>₱{{ item.subtotal }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-
-    <h2>Total: ₱{{ total_price }}</h2>
-    <h3>Note: Payment method is cash on delivery only</h3>
-    <form method="post" action="{% url 'confirm_purchase' %}">
-        {% csrf_token %}
-        <button type="submit">Confirm Purchase</button>
-    </form>
+    <div class="checkout-header">
+        <h1>Your Cart</h1>
+        <p class="checkout-subtitle">Please review your items before confirming your purchase</p>
+    </div>
+    
+    <div class="cart-items-container">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td class="product-name">{{ item.product.name }}</td>
+                    <td class="product-quantity">{{ item.quantity }}</td>
+                    <td class="product-price">₱{{ item.subtotal }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="order-summary">
+        <div class="total-section">
+            <h2>Order Total: <span class="total-price">₱{{ total_price }}</span></h2>
+        </div>
+        
+        <div class="payment-note">
+            <div class="payment-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="M12 12h.01"/>
+                    <path d="M2 10h20"/>
+                </svg>
+            </div>
+            <p>Payment method: <strong>Cash on Delivery only</strong></p>
+        </div>
+        
+        <form method="post" action="{% url 'confirm_purchase' %}" class="checkout-form">
+            {% csrf_token %}
+            <button type="submit" class="confirm-button">Complete Order</button>
+        </form>
+    </div>
 </div>
+
+<style>
+    .checkout-container {
+        max-width: 800px;
+        margin: 0 auto;
+        margin-top: 30px;
+        padding: 2rem;
+        font-family: Arial;
+        color: white;
+    }
+    
+    .checkout-header {
+        margin-bottom: 2rem;
+        border-bottom: 1px solid #531516;
+        padding-bottom: 1rem;
+    }
+    
+    .checkout-header h1 {
+        font-size: 2.5rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: white;
+    }
+    
+    .checkout-subtitle {
+        color: #a9a9a9;
+        font-size: 1.1rem;
+    }
+    
+    .cart-items-container {
+        margin-bottom: 2rem;
+        background-color: #22262c;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+    }
+    
+    .cart-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .cart-table th {
+        background-color: #531516;
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: white;
+    }
+    
+    .cart-table td {
+        padding: 1rem;
+        border-top: 1px solid #444;
+    }
+    
+    .product-name {
+        font-weight: 500;
+    }
+    
+    .product-quantity {
+        color: #dadada;
+        text-align: center;
+    }
+    
+    .product-price {
+        font-weight: 600;
+        text-align: right;
+        color: #a34b4d;
+    }
+    
+    .order-summary {
+        background-color: #22262c;
+        border-radius: 10px;
+        padding: 1.5rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    .total-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #531516;
+    }
+    
+    .total-section h2 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: white;
+    }
+    
+    .total-price {
+        color: #a34b4d;
+        font-size: 1.8rem;
+    }
+    
+    .payment-note {
+        display: flex;
+        align-items: center;
+        background-color: #0D1321;
+        padding: 1rem;
+        border-radius: 6px;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid #531516;
+    }
+    
+    .payment-icon {
+        margin-right: 0.8rem;
+        color: #a34b4d;
+    }
+    
+    .payment-note p {
+        margin: 0;
+        font-size: 1.1rem;
+    }
+    
+    .checkout-form {
+        margin-top: 1.5rem;
+    }
+    
+    .confirm-button {
+        width: 100%;
+        background-color: #531516;
+        color: white;
+        border: none;
+        padding: 1rem;
+        font-size: 1.2rem;
+        font-weight: 600;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    .confirm-button:hover {
+        background-color: #748CAB;
+    }
+    
+    @media (max-width: 768px) {
+        .checkout-container {
+            padding: 1rem;
+            margin-inline: 30px;
+        }
+        
+        .cart-table th, .cart-table td {
+            padding: 0.8rem;
+        }
+        
+        .checkout-header h1 {
+            font-size: 1.8rem;
+        }
+    }
+</style>
 {% endblock %}

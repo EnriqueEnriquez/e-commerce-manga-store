@@ -3,8 +3,120 @@
 
 {% block content %}
 <div class="success-container">
-    <h1>Thank you for your purchase!</h1>
-    <p>Your order has been placed successfully.</p>
-    <a href="{% url 'home' %}">Return to Home</a>
+    <div class="success-card">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24" width="64" height="64">
+                <circle cx="12" cy="12" r="11" fill="#531516" stroke="none"/>
+                <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <h1 class="success-title">Thank you for your purchase!</h1>
+        <p class="success-message">Your order has been placed successfully.</p>
+        <p class="success-details"></p> 
+        <div class="success-actions">
+            <a href="{% url 'home' %}" class="home-button">Return to Home</a>
+        </div>
+    </div>
 </div>
+
+<style>
+    .success-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        padding: 2rem;
+        background-color: #0D1321;
+    }
+    
+    .success-card {
+        background-color: #22262c;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        padding: 3rem;
+        text-align: center;
+        max-width: 600px;
+        width: 100%;
+        animation: fadeIn 0.6s ease-out;
+        color: white;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .success-icon {
+        margin: 0 auto 1.5rem;
+        display: flex;
+        justify-content: center;
+        animation: scaleIn 0.5s ease-out 0.3s both;
+    }
+    
+    @keyframes scaleIn {
+        from { transform: scale(0); }
+        to { transform: scale(1); }
+    }
+    
+    .success-title {
+        color: white;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+    
+    .success-message {
+        color: white;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .success-details {
+        color: #a8a8a8;
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .success-actions {
+        display: flex;
+        justify-content: center;
+    }
+    
+    .home-button {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        border-radius: 10px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-size: 1.2rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    .home-button {
+        background-color: #531516;
+        color: white;
+    }
+    
+    .home-button:hover {
+        background-color: #748CAB;
+        transform: scale(1.03);
+    }
+    
+
+    
+    @media (max-width: 640px) {
+        .success-card {
+            padding: 2rem 1.5rem;
+        }
+        
+        .success-title {
+            font-size: 2rem;
+        }
+        
+        .success-actions {
+            flex-direction: column;
+        }
+    }
+</style>
 {% endblock %}

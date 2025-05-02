@@ -8,7 +8,7 @@ class User(AbstractUser):
     ]
 
     user_type = models.CharField(max_length=10, choices=USER_TYPE_CHOICES, default='BUYER')
-    phone_number = models.CharField(max_length=15, blank=True, null=True)
+    address = models.TextField(blank=True, null=True)  # Changed from phone_number to address
     birth_month = models.IntegerField(null=True, blank=True)
     birth_day = models.IntegerField(null=True, blank=True)
     birth_year = models.IntegerField(null=True, blank=True)

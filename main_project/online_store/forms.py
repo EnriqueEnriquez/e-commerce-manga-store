@@ -21,8 +21,14 @@ class UserSignupForm(UserCreationForm):
     # User role selection
     user_type = forms.ChoiceField(choices=USER_TYPE_CHOICES, required=True, initial='BUYER')
     
-    # phone number
-    phone_number = forms.CharField(max_length=15, required=False)
+    address = forms.CharField(
+        widget=forms.Textarea(attrs={
+            'rows': 3, 
+            'class': 'form-control',
+            'placeholder': 'Enter your address'
+        }), 
+        required=False
+    )
     
     class Meta:
         model = User
@@ -37,7 +43,7 @@ class UserSignupForm(UserCreationForm):
             'day', 
             'year', 
             'user_type',  
-            'phone_number'
+            'address'
         ]
     
     def __init__(self, *args, **kwargs):
