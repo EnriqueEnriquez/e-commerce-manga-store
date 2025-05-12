@@ -1,0 +1,128 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #0c1017;
+  color: white;
+  display: flex; 
+  justify-content: center; /* Centers content horizontally */
+  align-items: center; /* Centers content vertically */
+  height: 100vh; /* Full viewport height */
+  overflow: hidden; /* Prevents scrolling */
+}
+
+.container {
+  transform: scale(1.2)  translateY(-6%); /* Scales the entire content by 6% */
+  transform-origin: center center; /* Ensures scaling starts from the center */
+}
+
+.container {
+  width: 80%;
+  margin: auto;
+  padding-top: 20px;
+  position: relative;
+}
+
+.back-arrow {
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.heading {
+  display: inline-block;
+  text-align: center;
+  background-color: #7b1d1d;
+  padding: 10px 30px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.heading-container{
+  text-align: center;
+}
+
+.form-container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.book-form {
+  flex: 1;
+  max-width: 40%;
+  display: flex;
+  flex-direction: column;
+  margin-left: 15%;
+  margin-top: -30px;
+}
+
+.book-form label {
+  margin: 10px 0 5px 0;
+  font-size: 14px;
+}
+
+.book-form input {
+  padding: 10px;
+  border: none;
+  background-color: #e2e2e2;
+  border-radius: 4px;
+  width: 80%;
+}
+
+.image-section {
+  flex: 1;
+  max-width: 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Align all to left */
+  margin-left: 20px;
+}
+
+.preview-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /*flex start at the start of the book preview*/
+  margin-top: 0px;
+  margin-left: 72px;
+}
+
+.preview-controls p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: white;
+}
+
+.preview-controls .choose-btn {
+  margin-top: 5px;
+}
+
+.preview-image {
+  width: 250px;
+  height: 250px;
+  object-fit: contain;
+  background-color: #f1e9d8;
+  border-radius: 4px;
+  margin-bottom: 10px; /* Add some space below image */
+}
+
+.choose-btn {
+  background-color: #a13939;
+  border: none;
+  padding: 8px 20px;
+  margin-top: 10px;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.add-btn {
+  background-color: #a13939;
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  display: block;
+  margin: 30px auto 0 auto;
+  font-size: 16px;
+  cursor: pointer;
+}

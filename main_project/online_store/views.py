@@ -14,7 +14,7 @@ from django.shortcuts import redirect
 # Authentication views
 def root_redirect(request):
     if request.user.is_authenticated:
-        return redirect('home')
+        return redirect('seller_home' if request.user.is_seller() else 'home')
     else:
         return redirect('login')
 
@@ -39,12 +39,30 @@ def login_view(request):
             user = authenticate(request, username=username, password=password)
             if user is not None:
                 login(request, user)
-                return redirect('home')
+                if user.is_seller():
+                    return redirect('seller_home')  # Seller-specific homepage
+                else:
+                    return redirect('home')  # Buyer homepage
             else:
                 messages.error(request, 'Invalid username or password')
     else:
         form = UserLoginForm()
     return render(request, 'login.html', {'form': form})
+
+@login_required
+def seller_home(request):
+    if not request.user.is_seller():
+        return redirect('home')
+
+    products = Product.objects.filter(seller=request.user)
+    return render(request, 'sellerhome.html', {'products': products})
+
+# Seller Add Product Page
+@login_required
+def add_product_page(request):
+    if not request.user.is_seller():
+        return redirect('home')
+    return render(request, 'addproduct.html')
 
 def logout_view(request):
     logout(request)

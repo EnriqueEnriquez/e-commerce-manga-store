@@ -9,6 +9,8 @@ urlpatterns = [
     path('', views.root_redirect, name='root_redirect'),  # Root path
 
     # Seller product management
+    path('seller/', views.seller_home, name='seller_home'),
+    path('addproduct/', views.add_product_page, name='add_product'),
     path('seller/products/', views.seller_products, name='seller_products'),
     path('api/products/create/', views.create_product, name='create_product'),
     path('api/products/<int:product_id>/update/', views.update_product, name='update_product'),
