@@ -15,38 +15,46 @@
             <h1 class="heading">BOOK INFORMATION</h1>
         </div>
 
-        <div class="form-container">
-            <form method="POST" enctype="multipart/form-data" class="book-form">
-                {% csrf_token %}
-                <label for="title">Title</label>
-                <input type="text" name="title" placeholder="Enter book title" required>
+        <form method="POST" enctype="multipart/form-data" class="book-form">
+            {% csrf_token %}
 
-                <label for="author">Author</label>
-                <input type="text" name="author" placeholder="Enter author name" required>
+            <div class="form-container">
+                <div class="form-left">
+                    <label for="title">Title</label>
+                    <input type="text" name="title" placeholder="Enter book title" required>
 
-                <label for="category">Category</label>
-                <input type="text" name="category" placeholder="Enter book category" required>
+                    <label for="author">Author</label>
+                    <input type="text" name="author" placeholder="Enter author name" required>
 
-                <label for="stock">Stock</label>
-                <input type="number" name="stock" placeholder="Enter stock" required>
+                    <label for="category">Category</label>
+                    <input type="text" name="category" placeholder="Enter book category" required>
 
-                <label for="price">Price</label>
-                <input type="number" step="0.01" name="price" placeholder="Enter price" required>
+                    <label for="stock">Stock</label>
+                    <input type="number" name="stock" placeholder="Enter stock" required>
 
-                <label for="image">Image</label>
-                <input type="file" name="image" accept="image/*">
-        </div>
+                    <label for="price">Price</label>
+                    <input type="number" step="0.01" name="price" placeholder="Enter price" required>
 
-        <div class="image-section">
-            <img src="{% static 'online_store/images/book_placeholder.png' %}" alt="Book Preview" class="preview-image">
-            <div class="preview-controls">
-                <p>Image preview</p>
-                <button type="button" class="choose-btn">Choose File</button>
+                    <label for="image">Image</label>
+                    <input type="file" name="image" accept="image/*">
+                </div>
+
+                <div class="image-section">
+                    <img src="{% static 'online_store/images/book_placeholder.png' %}" alt="Book Preview" class="preview-image">
+                    <div class="preview-controls">
+                        <p>Image preview</p>
+                        <button type="button" class="choose-btn">Choose File</button>
+                    </div>
+                </div>
             </div>
-        </div>
-    </div>
 
-    <button type="submit" class="add-btn">ADD PRODUCT</button>
-    </form>
+        </form>
+        
+        <!-- Separate div for the Add Product button to ensure it is centered without affecting the form or image section -->
+        <div class="add-btn-container">
+            <button type="submit" class="add-btn">ADD PRODUCT</button>
+        </div>
+
+    </div>
 </body>
 </html>

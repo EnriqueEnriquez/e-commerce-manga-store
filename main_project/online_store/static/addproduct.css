@@ -3,28 +3,28 @@ body {
   font-family: Arial, sans-serif;
   background-color: #0c1017;
   color: white;
-  display: flex; 
-  justify-content: center; /* Centers content horizontally */
-  align-items: center; /* Centers content vertically */
-  height: 100vh; /* Full viewport height */
-  overflow: hidden; /* Prevents scrolling */
+  font-size: large;
 }
 
 .container {
-  transform: scale(1.2)  translateY(-6%); /* Scales the entire content by 6% */
-  transform-origin: center center; /* Ensures scaling starts from the center */
-}
-
-.container {
-  width: 80%;
+  width: 91%;
   margin: auto;
   padding-top: 20px;
   position: relative;
+  color: white;
 }
 
 .back-arrow {
-  font-size: 30px;
+  font-size: 40px;
   cursor: pointer;
+  color: white; /* Makes the back arrow white */
+  text-decoration: none; /* Removes the default underline */
+}
+
+.back-arrow:focus,
+.back-arrow:active {
+  color: white; /* Ensures color stays white when focused or clicked */
+  outline: none; /* Removes the default focus outline */
 }
 
 .heading {
@@ -43,21 +43,39 @@ body {
 .form-container {
   display: flex;
   justify-content: space-between;
-  margin-top: 30px;
+  align-items: flex-start;
+}
+
+.form-left {
+  flex: none;
+  width: 400px; /* or adjust as needed */
+  margin-left: 120px; /* Adjust this value to move it to the right */
+}
+
+
+.image-section {
+  position: absolute;
+  top: 45%;
+  right: 370px; /* adjust this value to move left/right */
+  transform: translateY(-30%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 40%;
 }
 
 .book-form {
   flex: 1;
-  max-width: 40%;
+  max-width: 53%;
   display: flex;
   flex-direction: column;
-  margin-left: 15%;
-  margin-top: -30px;
+  margin-left: 100px;
 }
 
 .book-form label {
   margin: 10px 0 5px 0;
   font-size: 14px;
+  font-size: 1.25rem;
 }
 
 .book-form input {
@@ -65,35 +83,9 @@ body {
   border: none;
   background-color: #e2e2e2;
   border-radius: 4px;
-  width: 80%;
-}
-
-.image-section {
-  flex: 1;
-  max-width: 40%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start; /* Align all to left */
-  margin-left: 20px;
-}
-
-.preview-controls {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start; /*flex start at the start of the book preview*/
-  margin-top: 0px;
-  margin-left: 72px;
-}
-
-.preview-controls p {
-  margin: 5px 0;
-  font-size: 14px;
-  color: white;
-}
-
-.preview-controls .choose-btn {
-  margin-top: 5px;
+  margin-bottom: 10px;
+  width: 400px;
+  font-size: 1rem;
 }
 
 .preview-image {
@@ -102,7 +94,6 @@ body {
   object-fit: contain;
   background-color: #f1e9d8;
   border-radius: 4px;
-  margin-bottom: 10px; /* Add some space below image */
 }
 
 .choose-btn {
@@ -113,6 +104,7 @@ body {
   color: white;
   border-radius: 6px;
   cursor: pointer;
+  font-size: 1rem;
 }
 
 .add-btn {
@@ -121,8 +113,15 @@ body {
   padding: 12px 30px;
   border: none;
   border-radius: 8px;
-  display: block;
-  margin: 30px auto 0 auto;
-  font-size: 16px;
+  display: inline-block; /* Makes the button inline for centering */
+  margin-top: 30px;
+  font-size: 1.25rem;
   cursor: pointer;
+  text-align: center; /* Ensure the text is centered */
+}
+
+.add-btn-container {
+  text-align: center; /* Centers the button relative to this container */
+  width: 100%; /* Takes up the full width of the parent */
+  margin-top: 10px; /* Adjust if necessary */
 }
