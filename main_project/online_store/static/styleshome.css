@@ -1,6 +1,6 @@
 body {
   margin: 0;
-  font-family: 'Segoe UI', sans-serif;
+  font-family: 'Arial', sans-serif;
   background-color: #131722;
   color: white;
   overflow-x: hidden;
@@ -20,7 +20,7 @@ body {
 
 .logout i {
   color: white;  /* Make the icon white */
-  font-size: 40px;  /* Adjust the size */
+  font-size: 70px;  /* Adjust the size */
   cursor: pointer;  /* Add a pointer cursor for interactivity */
 }
 
@@ -91,7 +91,7 @@ body {
 
 .add-product p {
   margin-top: 5px;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
 }
 
 .product-list {
@@ -103,31 +103,60 @@ body {
 .product-card {
   background-color: #701d1d;
   display: flex;
-  align-items: center;
-  margin: 15px auto;
+  align-items: flex-start;      /* align to top for cleaner layout */
+  margin: 10px auto;
   border-radius: 10px;
   padding: 10px 15px;
-  width: 80%;
+  width: 65%;                   /* wider card layout */
   box-shadow: 0 0 5px #000;
 }
 
-.product-img {
-  width: 60px;
-  height: 90px;
-  object-fit: cover;
-  margin-right: 15px;
+.product-card:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.product-img-container {
+  width: 150px;       /* Image container width */
+  height: 200px;      /* Image container height */
+  border: 2px solid rgb(216, 204, 204);  /* Red border for the image */
   border-radius: 5px;
+  overflow: hidden;
+  margin-right: 15px;
+}
+
+.product-img {
+  width: 100%;         /* Image fills container */
+  height: 100%;        /* Maintain container height */
+  object-fit: cover;   /* Ensures the image covers the container area */
 }
 
 .product-info {
   flex: 1;
   line-height: 1.6;
+  font-size: 1.8rem;  /* Increased font size for better scaling */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 200px;      /* Align text height to match image container */
+}
+
+.product-info strong {
+  font-size: 1.8rem;  /* Bolder and larger labels */
 }
 
 .actions {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0px;
+  margin-left: 10px;
+  align-items: center;
+}
+
+.actions i {
+  font-size: 50px;              /* Enlarged edit/delete icons */
+  color: white;
 }
 
 .actions button {

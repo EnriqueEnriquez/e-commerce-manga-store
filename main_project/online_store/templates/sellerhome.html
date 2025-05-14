@@ -37,18 +37,20 @@
     <div class="product-list">
         {% for product in products %}
         <div class="product-card">
+            <div class="product-img-container">
             {% if product.image %}
                 <img class="product-img" src="{{ product.image.url }}" alt="{{ product.name }}">
             {% else %}
                 <img class="product-img" src="https://via.placeholder.com/60x90" alt="No image">
             {% endif %}
+            </div>
             <div class="product-info">
                 <p><strong>Title:</strong> {{ product.name }}</p>
                 <p><strong>Category:</strong> {{ product.category.name|default:"No category" }}</p>
                 <p><strong>Current Stock:</strong> {{ product.stock }}</p>
-                <p><strong>Price:</strong> ${{ product.price }}</p>
+                <!-- <p><strong>Price:</strong> ${{ product.price }}</p>
                 <p><strong>Author:</strong> {{ product.author }}</p>
-                <p><strong>Description:</strong> {{ product.description|truncatewords:10 }}</p>
+                <p><strong>Description:</strong> {{ product.description|truncatewords:10 }}</p> -->
             </div>
 
             <div class="actions">

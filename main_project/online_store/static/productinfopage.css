@@ -1,0 +1,81 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #1c1e26;
+  color: white;
+  font-size: 18px; /* overall larger font */
+}
+
+.container {
+  padding: 40px;
+  max-width: 1200px; /* wider container */
+  margin: auto;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 40px; /* larger arrow */
+  cursor: pointer;
+}
+
+.info-button {
+  background-color: #8b1e23;
+  color: white;
+  border: none;
+  padding: 16px 40px;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  display: block;
+  margin: 20px 0 40px auto;
+}
+
+.product-section {
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+}
+
+.product-image {
+  width: 250px; /* larger book cover */
+  height: auto;
+  border: 3px solid #444;
+}
+
+.product-details h1 {
+  font-size: 36px; /* bigger title */
+  margin-top: 0;
+}
+
+.product-details p {
+  font-size: 20px;
+  margin: 8px 0;
+}
+
+.price {
+  font-size: 26px;
+  margin-top: 15px;
+}
+
+.sales-title {
+  margin-top: 50px;
+  font-size: 26px;
+}
+
+.sales-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.sales-table th,
+.sales-table td {
+  border: 1px solid white;
+  padding: 20px;
+  text-align: center;
+  font-size: 18px;
+  min-width: 150px;
+}

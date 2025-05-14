@@ -21,6 +21,9 @@ def root_redirect(request):
     else:
         return redirect('login')
 
+def product_info_page(request):
+    return render(request, 'productinfopage.html')        
+
 
 def signup_view(request):
     if request.method == 'POST':

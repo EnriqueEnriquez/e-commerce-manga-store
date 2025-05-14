@@ -16,6 +16,7 @@ urlpatterns = [
     path('seller/search/', views.seller_search_products, name='seller_search_products'),
     path('seller/products/', views.seller_products, name='seller_products'),
     path('seller/add-product/', views.add_product_page, name='add_product_page'),
+    path('seller/productinfopage/', views.product_info_page, name='product_info'),
     
     # API endpoints for product management
     path('api/products/create/', views.create_product_view, name='create_product'),
