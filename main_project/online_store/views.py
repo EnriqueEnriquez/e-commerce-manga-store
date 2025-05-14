@@ -9,7 +9,10 @@ from .models import Product, Category, CartItem, Order, OrderItem
 from .forms import UserSignupForm, UserLoginForm
 from django.views.decorators.http import require_GET
 from django.shortcuts import redirect
-
+from django.views.decorators.csrf import csrf_exempt
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
+from django.contrib.auth.decorators import login_required
 
 # Authentication views
 def root_redirect(request):
@@ -211,6 +214,43 @@ def search_products(request):
     return render(request, 'search.html', {'products': products, 'query': query, 'categories': categories, 'selected_categories': selected_categories, 'min_price':min_price, 'max_price': max_price})
 
 @login_required
+def seller_search_products(request):
+    if not request.user.is_seller():
+        return redirect('home')
+
+    query = request.GET.get('search') 
+    selected_categories = request.GET.getlist('category')
+    min_price = request.GET.get('min_price')
+    max_price = request.GET.get('max_price') 
+
+    # Only fetch products for the logged-in seller
+    products = Product.objects.filter(seller=request.user)
+
+    if query:
+        products = products.filter(name__icontains=query)
+
+    if selected_categories:
+        products = products.filter(category__name__in=selected_categories)
+
+    if min_price:
+        products = products.filter(price__gte=min_price)
+
+    if max_price:
+        products = products.filter(price__lte=max_price)
+
+    categories = Category.objects.all()
+
+    return render(request, 'sellerhome.html', {
+        'products': products,
+        'query': query,
+        'categories': categories,
+        'selected_categories': selected_categories,
+        'min_price': min_price,
+        'max_price': max_price
+    })
+
+
+@login_required
 def price_filter(request):
     min_price = request.GET.get('min')
     max_price = request.GET.get('max')
@@ -331,3 +371,102 @@ def confirm_purchase(request):
         
 def order_success(request):
     return render(request, 'order_success.html')
+
+
+@csrf_exempt
+@login_required
+def edit_product_view(request, product_id):
+    """View for updating a product (PUT request via fetch API)"""
+    if not request.user.is_seller():
+        return JsonResponse({'success': False, 'message': 'Unauthorized'}, status=403)
+
+    product = get_object_or_404(Product, id=product_id, seller=request.user)
+
+    if request.method == 'PUT':
+        try:
+            data = json.loads(request.body)
+
+            product.name = data.get('name', product.name)
+            product.author = data.get('author', product.author)
+            product.description = data.get('description', product.description)
+            product.price = data.get('price', product.price)
+            product.stock = data.get('stock', product.stock)
+
+            category_id = data.get('category_id')
+            if category_id:
+                category = Category.objects.filter(id=category_id).first()
+                if category:
+                    product.category = category
+
+            product.save()
+
+            return JsonResponse({'success': True, 'message': 'Product updated successfully'})
+        except Exception as e:
+            print(f"Error updating product: {str(e)}") 
+            return JsonResponse({'success': False, 'message': str(e)})
+
+    return JsonResponse({'success': False, 'message': 'Invalid method'}, status=405)
+
+@csrf_exempt 
+@login_required
+def delete_product_view(request, product_id):
+    """View for deleting a product (DELETE request via fetch API)"""
+    if not request.user.is_seller():
+        return JsonResponse({'success': False, 'message': 'Unauthorized'}, status=403)
+    
+    if request.method == 'DELETE':
+        try:
+            product = get_object_or_404(Product, id=product_id, seller=request.user)
+            product.delete()
+            return JsonResponse({'success': True, 'message': 'Product deleted successfully'})
+        except Exception as e:
+            print(f"Error deleting product: {str(e)}")
+            return JsonResponse({'success': False, 'message': str(e)})
+    
+    return JsonResponse({'success': False, 'message': 'Invalid method'}, status=405)
+
+@login_required
+def create_product_view(request):
+    """Handle product creation via form submission"""
+    if not request.user.is_seller():
+        return redirect('home')
+    
+    if request.method == 'POST':
+        try:
+            category_id = request.POST.get('category_id')
+            category = None
+            if category_id:
+                category = Category.objects.get(id=category_id)
+            
+            # Create product 
+            product = Product.objects.create(
+                seller=request.user,
+                name=request.POST.get('name'),
+                author=request.POST.get('author'),
+                description=request.POST.get('description'),
+                price=request.POST.get('price'),
+                category=category,
+                stock=request.POST.get('stock', 0)
+            )
+            
+            # Handle image upload 
+            if 'image' in request.FILES:
+                product.image = request.FILES['image']
+                product.save()
+            
+            messages.success(request, 'Product created successfully!')
+            return redirect('seller_home')
+            
+        except Exception as e:
+            messages.error(request, f'Error creating product: {str(e)}')
+            return redirect('add_product_page')
+    
+    return redirect('add_product_page')
+
+@login_required
+def add_product_page(request):
+    if not request.user.is_seller():
+        return redirect('home')
+    
+    categories = Category.objects.all()
+    return render(request, 'addproduct.html', {'categories': categories})
