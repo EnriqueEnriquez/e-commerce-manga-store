@@ -8,6 +8,66 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <title>Store</title>
     <link rel="stylesheet" href="{% static 'styleshome.css' %}" />
+    <style>
+        .modal-header {
+            background-color: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .modal-title {
+            color: #333;
+            font-weight: 600;
+        }
+        .modal-body {
+            background-color: #ffffff;
+        }
+        .form-label {
+            color: #495057;
+            font-weight: 500;
+        }
+        .form-control, .form-select {
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #80bdff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            border-color: #5a6268;
+        }
+        
+        .product-card {
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .actions {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .actions button {
+            pointer-events: auto;
+        }
+    </style>
 </head>
 <body>
     <!-- Logout Button -->
@@ -36,7 +96,7 @@
     <!-- Product List -->
     <div class="product-list">
         {% for product in products %}
-        <div class="product-card">
+        <div class="product-card" onclick="redirectToProductInfo({{ product.id }}, event)">
             <div class="product-img-container">
             {% if product.image %}
                 <img class="product-img" src="{{ product.image.url }}" alt="{{ product.name }}">
@@ -58,14 +118,14 @@
     {{ product.id }},
     '{{ product.name|escapejs }}',
     '{{ product.author|escapejs }}',
-    '{{ product.description|escapejs }}',
     {{ product.price }},
     {{ product.stock }},
-    {{ product.category.id|default:'null' }}
+    {{ product.category.id|default:'null' }},
+    event
 )">   
 <i class="bi bi-pencil-square"></i>
                 </button>
-                <button class="delete-btn" onclick="deleteProduct({{ product.id }})">
+                <button class="delete-btn" onclick="deleteProduct({{ product.id }}, event)">
                     <i class="bi bi-trash"></i>
                 </button>
             </div>
@@ -102,12 +162,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="editDescription" class="form-label">Description</label>
-                        <textarea class="form-control" id="editDescription" rows="3"></textarea>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="editPrice" class="form-label">Price</label>
+                        <label for="editPrice" class="form-label">Price ($)</label>
                         <input type="number" class="form-control" id="editPrice" step="0.01" required>
                     </div>
 
@@ -118,7 +173,8 @@
 
                     <div class="mb-3">
                         <label for="editCategory" class="form-label">Category</label>
-                        <select class="form-select" id="editCategory">
+                        <select class="form-select" id="editCategory" required>
+                            <option value="">Select a category</option>
                             {% for category in categories %}
                                 <option value="{{ category.id }}">{{ category.name }}</option>
                             {% endfor %}
@@ -154,104 +210,113 @@
         }
         const csrftoken = getCookie('csrftoken');
 
-        // Edit product function
-        function editProduct(id, name, author, description, price, stock, categoryId) {
-    console.log("Editing product ID:", id);  
-    
-    document.getElementById('editProductId').value = id;
-    document.getElementById('editName').value = name;
-    document.getElementById('editAuthor').value = author;
-    document.getElementById('editDescription').value = description;
-    document.getElementById('editPrice').value = price;
-    document.getElementById('editStock').value = stock;
-
-    const categorySelect = document.getElementById('editCategory');
-    if (categoryId) {
-        for (let i = 0; i < categorySelect.options.length; i++) {
-            if (parseInt(categorySelect.options[i].value) === categoryId) {
-                categorySelect.selectedIndex = i;
-                break;
+        function redirectToProductInfo(productId, event) {
+            if (event && (event.target.closest('.actions') || event.target.closest('.edit-btn') || event.target.closest('.delete-btn'))) {
+                return; 
             }
+        
+            window.location.href = `{% url 'seller_product_info' product_id=0 %}`.replace('0', productId);
         }
-    }
 
-    const modal = new bootstrap.Modal(document.getElementById('editModal'));
-    modal.show();
-}
+        function editProduct(id, name, author, price, stock, categoryId, event) {
+            if (event) {
+                event.stopPropagation();
+            }
+            
+            console.log("Editing product ID:", id);  
+            
+            document.getElementById('editProductId').value = id;
+            document.getElementById('editName').value = name;
+            document.getElementById('editAuthor').value = author;
+            document.getElementById('editPrice').value = price;
+            document.getElementById('editStock').value = stock;
 
-        // Save product edit
+            const categorySelect = document.getElementById('editCategory');
+            categorySelect.value = '';
+            
+            if (categoryId && categoryId !== 'null') {
+                categorySelect.value = categoryId;
+            }
+
+            const modal = new bootstrap.Modal(document.getElementById('editModal'));
+            modal.show();
+        }
+
         function saveProductEdit() {
-    const productId = document.getElementById('editProductId').value;
-    console.log("Saving edits for product ID:", productId);  
-    
-    const data = {
-        name: document.getElementById('editName').value,
-        author: document.getElementById('editAuthor').value,
-        description: document.getElementById('editDescription').value,
-        price: parseFloat(document.getElementById('editPrice').value),
-        stock: parseInt(document.getElementById('editStock').value),
-        category_id: parseInt(document.getElementById('editCategory').value)
-    };
-    
-    console.log("Data being sent:", data); 
+            const productId = document.getElementById('editProductId').value;
+            console.log("Saving edits for product ID:", productId);  
+            
+            const categoryValue = document.getElementById('editCategory').value;
+            const data = {
+                name: document.getElementById('editName').value,
+                author: document.getElementById('editAuthor').value,
+                price: parseFloat(document.getElementById('editPrice').value),
+                stock: parseInt(document.getElementById('editStock').value),
+                category_id: categoryValue ? parseInt(categoryValue) : null
+            };
+            
+            console.log("Data being sent:", data); 
 
-    fetch(`/update-product/${productId}/`, {
-        method: 'PUT',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRFToken': csrftoken
-        },
-        body: JSON.stringify(data)
-    })
-    .then(response => {
-        console.log("Response status:", response.status); 
-        return response.json();
-    })
-    .then(data => {
-        console.log("Response data:", data); 
-        if (data.success) {
-            console.log("Update successful, reloading page");
-            location.reload();
-        } else {
-            alert('Error updating product: ' + (data.message || 'Unknown error'));
+            fetch(`/update-product/${productId}/`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrftoken
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                console.log("Response status:", response.status); 
+                return response.json();
+            })
+            .then(data => {
+                console.log("Response data:", data); 
+                if (data.success) {
+                    console.log("Update successful, reloading page");
+                    location.reload();
+                } else {
+                    alert('Error updating product: ' + (data.message || 'Unknown error'));
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error updating product: ' + error);
+            });
         }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        alert('Error updating product: ' + error);
-    });
-}
 
-        // Delete product function
-        function deleteProduct(productId) {
-    console.log("Deleting product ID:", productId); 
-    
-    if (confirm('Are you sure you want to delete this product?')) {
-        fetch(`/delete-product/${productId}/`, {
-            method: 'DELETE',
-            headers: {
-                'X-CSRFToken': csrftoken
+        function deleteProduct(productId, event) {
+            if (event) {
+                event.stopPropagation();
             }
-        })
-        .then(response => {
-            console.log("Response status:", response.status);  
-            return response.json();
-        })
-        .then(data => {
-            console.log("Response data:", data); 
-            if (data.success) {
-                console.log("Delete successful, reloading page");
-                location.reload();
-            } else {
-                alert('Error deleting product: ' + (data.message || 'Unknown error'));
+            
+            console.log("Deleting product ID:", productId); 
+            
+            if (confirm('Are you sure you want to delete this product?')) {
+                fetch(`/delete-product/${productId}/`, {
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRFToken': csrftoken
+                    }
+                })
+                .then(response => {
+                    console.log("Response status:", response.status);  
+                    return response.json();
+                })
+                .then(data => {
+                    console.log("Response data:", data); 
+                    if (data.success) {
+                        console.log("Delete successful, reloading page");
+                        location.reload();
+                    } else {
+                        alert('Error deleting product: ' + (data.message || 'Unknown error'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error deleting product: ' + error);
+                });
             }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('Error deleting product: ' + error);
-        });
-    }
-}
+        }
     </script>
 </body>
 </html>

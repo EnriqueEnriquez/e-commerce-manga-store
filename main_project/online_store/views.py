@@ -61,7 +61,11 @@ def seller_home(request):
         return redirect('home')
 
     products = Product.objects.filter(seller=request.user)
-    return render(request, 'sellerhome.html', {'products': products})
+    categories = Category.objects.all() 
+    return render(request, 'sellerhome.html', {
+        'products': products,
+        'categories': categories 
+    })
 
 # Seller Add Product Page
 @login_required
@@ -391,7 +395,6 @@ def edit_product_view(request, product_id):
 
             product.name = data.get('name', product.name)
             product.author = data.get('author', product.author)
-            product.description = data.get('description', product.description)
             product.price = data.get('price', product.price)
             product.stock = data.get('stock', product.stock)
 
@@ -473,3 +476,8 @@ def add_product_page(request):
     
     categories = Category.objects.all()
     return render(request, 'addproduct.html', {'categories': categories})
+
+@login_required
+def seller_product_info(request, product_id):
+    product = get_object_or_404(Product, id=product_id)
+    return render(request, 'sellerproductinfo.html', {'product': product})
