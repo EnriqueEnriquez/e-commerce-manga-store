@@ -1,15 +1,24 @@
 body {
   margin: 0;
-  font-family: 'Segoe UI', sans-serif;
+  font-family: 'Arial', sans-serif;
   background-color: #131722;
   color: white;
   overflow-x: hidden;
 }
 
-.title {
-  text-align: center;
+header {
   margin-top: 20px;
-  font-size: 2.5rem;
+  max-height: 100px;
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+  padding: 10px; 
+}
+
+.logo {
+    max-height: 80px; 
+    width: auto; 
+    margin-right: 10px;
 }
 
 .logout {
@@ -20,7 +29,7 @@ body {
 
 .logout i {
   color: white;  /* Make the icon white */
-  font-size: 40px;  /* Adjust the size */
+  font-size: 70px;  /* Adjust the size */
   cursor: pointer;  /* Add a pointer cursor for interactivity */
 }
 
@@ -91,7 +100,7 @@ body {
 
 .add-product p {
   margin-top: 5px;
-  font-size: 0.9rem;
+  font-size: 1.3rem;
 }
 
 .product-list {
@@ -103,31 +112,60 @@ body {
 .product-card {
   background-color: #701d1d;
   display: flex;
-  align-items: center;
-  margin: 15px auto;
+  align-items: flex-start;      /* align to top for cleaner layout */
+  margin: 10px auto;
   border-radius: 10px;
   padding: 10px 15px;
-  width: 80%;
+  width: 65%;                   /* wider card layout */
   box-shadow: 0 0 5px #000;
 }
 
-.product-img {
-  width: 60px;
-  height: 90px;
-  object-fit: cover;
-  margin-right: 15px;
+.product-card:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.product-img-container {
+  width: 150px;       /* Image container width */
+  height: 200px;      /* Image container height */
+  border: 2px solid rgb(216, 204, 204);  /* Red border for the image */
   border-radius: 5px;
+  overflow: hidden;
+  margin-right: 15px;
+}
+
+.product-img {
+  width: 100%;         /* Image fills container */
+  height: 100%;        /* Maintain container height */
+  object-fit: cover;   /* Ensures the image covers the container area */
 }
 
 .product-info {
   flex: 1;
   line-height: 1.6;
+  font-size: 1.8rem;  /* Increased font size for better scaling */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 200px;      /* Align text height to match image container */
+}
+
+.product-info strong {
+  font-size: 1.8rem;  /* Bolder and larger labels */
 }
 
 .actions {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0px;
+  margin-left: 10px;
+  align-items: center;
+}
+
+.actions i {
+  font-size: 50px;              /* Enlarged edit/delete icons */
+  color: white;
 }
 
 .actions button {
@@ -151,4 +189,126 @@ body {
 
 ::-webkit-scrollbar-track {
   background-color: transparent;
+}
+
+.modal-header {
+  border-bottom: 2px solid #e0e0e0;
+}
+.modal-title {
+  color: #333;
+  font-weight: 600;
+}
+.modal-body {
+  background-color: #ffffff;
+}
+.form-label {
+  color: #495057;
+  font-weight: 500;
+}
+.form-control, .form-select {
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+}
+.form-control:focus, .form-select:focus {
+  border-color: #80bdff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+.btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+.btn-primary:hover {
+  background-color: #0056b3;
+  border-color: #0056b3;
+}
+.btn-secondary {
+  background-color: #6c757d;
+  border-color: #6c757d;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+  border-color: #5a6268;
+}
+        
+.product-card {
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+        
+.actions {
+  position: relative;
+  z-index: 10;
+}
+        
+.actions button {
+  pointer-events: auto;
+}
+
+#editModal {
+  color: white;
+  border-color: #12151c;
+}
+
+#editModal .modal-header {
+  background-color: #12151c;
+}
+
+#editModal .modal-header .btn-close {
+  background-color: transparent;
+  filter: invert(1);
+  opacity: 1;
+  box-shadow: none;
+  border: none;
+}
+
+#editModal .modal-header h5{
+  color: white;
+}
+
+#editModal .modal-body {
+  background-color: #131722;
+}
+
+#editModal .modal-body .form-label{
+  color: #e2e2e2;
+}
+
+#editModal .modal-footer {
+  background-color: #131722;
+}
+
+#editModal .modal-footer button{
+  background-color: #701d1d;
+  border-color: #701d1d;
+}
+
+#editModal .modal-footer button:hover{
+  background-color: #a34b4d;
+  border-color: #a34b4d;
+}
+
+.no-products {
+  padding-top: 32px;
+  font-size: 32px;
+}
+.no-products a{
+  background-color: #701d1d;
+  border-color: #701d1d;
+  font-size: 18px;
+}
+
+.no-products a:hover{
+  background-color: #a34b4d;
+  border-color: #a34b4d;
+}
+
+.no-products a:focus{
+  background-color: #a34b4d;
+  border-color: #a34b4d;
 }
