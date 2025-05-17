@@ -36,12 +36,9 @@
                     <label for="author">Author</label>
                     <input type="text" name="author" id="author" placeholder="Enter author name" required>
 
-                    <label for="description">Description</label>
-                    <textarea name="description" id="description" placeholder="Enter book description" required></textarea>
-
                     <label for="category_id">Category</label>
-                    <select name="category_id" id="category_id" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px; width: 100%;">
-                        <option value="">Select a category</option>
+                    <select name="category_id" id="category_id">
+                        <option value="" disabled selected>Select a category</option>
                         {% for category in categories %}
                             <option value="{{ category.id }}">{{ category.name }}</option>
                         {% endfor %}
@@ -58,10 +55,9 @@
                 </div>
 
                 <div class="image-section">
-                    <img src="{% static 'online_store/images/book_placeholder.png' %}" alt="Book Preview" class="preview-image" id="preview-image">
+                    <img src="{% static 'resources/default.jpg' %}" alt="Book Preview" class="preview-image" id="preview-image">
                     <div class="preview-controls">
                         <p>Image preview</p>
-                        <button type="button" class="choose-btn" onclick="document.getElementById('image').click()">Choose File</button>
                     </div>
                 </div>
             </div>
