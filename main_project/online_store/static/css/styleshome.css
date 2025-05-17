@@ -308,7 +308,7 @@ header {
   border-color: #a34b4d;
 }
 
-.no-products a:focus{
+.no-products a:active{
   background-color: #a34b4d;
   border-color: #a34b4d;
 }
