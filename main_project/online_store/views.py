@@ -296,6 +296,14 @@ def add_cart(request):
 
         product = get_object_or_404(Product, id=product_id)
 
+        if product.stock == 0:
+            messages.error(request, 'Sorry, there is no stock right now for this product.')
+            return redirect('product', id=product.id); 
+
+        if quantity > product.stock: 
+            messages.error(request, 'Invalid quantity. Stock not sufficient')
+            return redirect('product', id=product.id); 
+    
         cart_item, created = CartItem.objects.get_or_create(
             buyer=request.user, 
             product=product, 
@@ -303,10 +311,14 @@ def add_cart(request):
         )
 
         if not created: 
+            if cart_item.quantity + quantity > product.stock:
+                messages.error(request, 'Adding this exceeds available stock.')
+                return redirect('product', id=product.id)
             cart_item.quantity += quantity
             cart_item.save()
 
-        return redirect('cart')
+        messages.success(request, 'Item successfully added to cart.')
+        return redirect('product', id=product.id)
 
 @login_required
 def update_cart_item(request, cart_item_id, action): 
@@ -342,6 +354,20 @@ def checkout(request):
     total_price = sum(item.subtotal for item in cart_items)
     total_quantity = sum(item.quantity for item in cart_items)
 
+    not_enough_stock_list = ""
+
+    for item in cart_items:
+        if item.quantity > item.product.stock:
+            if(not_enough_stock_list == ""): 
+                not_enough_stock_list += str(item.product.name)
+            else: 
+                not_enough_stock_list += ", " + str(item.product.name) 
+            
+
+    if not_enough_stock_list != "": 
+        messages.error(request, f'Not enough stock for {not_enough_stock_list}.')
+        return redirect('cart')
+
     context = {
         'cart_items': cart_items,
         'total_price': total_price,
@@ -359,7 +385,7 @@ def confirm_purchase(request):
         order = Order.objects.create(
             buyer=request.user, 
             total_amount = sum(item.subtotal for item in cart_items), 
-            shipping_address = 'Unknown'
+            shipping_address = request.user.address
         )
 
         for item in cart_items: 
@@ -369,6 +395,8 @@ def confirm_purchase(request):
                 quantity = item.quantity,
                 price = item.product.price
             )
+            item.product.stock -= item.quantity 
+            item.product.save()
 
         cart_items.delete()
 

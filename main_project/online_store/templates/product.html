@@ -30,9 +30,26 @@
                 </div>
             </div>
             
-            <button type="submit" class="cart"> ADD TO CART </button>
+            <button type="submit" id="cart-popup" class="cart"> ADD TO CART </button>
         </form>
         
+    </div>
+</div>
+
+<div class="popup" id="messagePopup">
+    <div class="head" id="head">
+        <div class="icon">
+            <div class="box">
+                <i class="bi bi-check" id="popupIcon"></i>
+            </div>
+        </div>
+        
+    </div>
+    <div class="body">
+        <h1 id="popupTitle">Message</h1>
+        <p id="popupMessage">This is a message</p>
+        <button class="close-btn">&times; Close</button>
+
     </div>
 </div>
 
@@ -53,6 +70,46 @@
         quantityInput.value = currentValue + 1; 
     }); 
 
+    function showPopup(type, title, message) {
+        const popup = document.getElementById('messagePopup');
+        const titleElement = document.getElementById('popupTitle');
+        const messageElement = document.getElementById('popupMessage');
+        const iconBox = popup.querySelector('.box');
+        const icon = document.getElementById('popupIcon');
+        const head = document.getElementById('head'); 
+
+        titleElement.textContent = title;
+        messageElement.textContent = message;
+
+        if (type === 'success') {
+            icon.className = "bi bi-check"; 
+            iconBox.style.backgroundColor = '#FFFFFF';
+            icon.style.color = '#57af57'
+            head.style.background = '#57af57'; 
+        } else if (type === 'error') {
+            icon.className = "bi bi-x";  
+            iconBox.style.backgroundColor = '#FF4444';
+            head.style.background = '#531516';  
+            icon.style.color = '#531516'
+        } else {
+            iconBox.style.backgroundColor = '#333';   
+        }
+        
+        document.querySelector(".popup").classList.add("active");
+
+    }
+
+    document.querySelector('.popup .close-btn').addEventListener("click", () => {
+        document.querySelector(".popup").classList.remove("active");
+    }); 
+
+    
 </script>
+
+{% if messages %}
+    {% for message in messages %}
+      <script>showPopup("{{ message.tags|escapejs }}", "{{ message.tags|title|escapejs }}", "{{ message|escapejs }}");</script>
+    {% endfor %}
+{% endif %}
 
 {% endblock %}
