@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
+from django.db import models
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
@@ -480,4 +481,16 @@ def add_product_page(request):
 @login_required
 def seller_product_info(request, product_id):
     product = get_object_or_404(Product, id=product_id)
-    return render(request, 'sellerproductinfo.html', {'product': product})
+
+    total_sales = OrderItem.objects.filter(product=product).aggregate(total_quantity=models.Sum('quantity'))['total_quantity'] or 0
+
+    sales_history = OrderItem.objects.filter(product=product).select_related('order__buyer', 'product')
+
+    for sale in sales_history:
+        sale.total_price = sale.quantity * sale.price
+
+    return render(request, 'sellerproductinfo.html', {
+        'product': product,
+        'total_sales': total_sales,
+        'sales_history': sales_history
+    })

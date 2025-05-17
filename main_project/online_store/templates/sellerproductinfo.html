@@ -8,18 +8,18 @@
 </head>
 <body>
   <div class="container">
-    <button class="back-button">&#8592;</button>
+    <button class="back-button" onclick="history.back()">&#8592;</button>
     <button class="info-button">BOOK DETAILED INFORMATION</button>
 
     <div class="product-section">
-      <img src="{% static 'store/c1bfd9f9-2335-44ba-9219-3dac3b9aa170.png' %}" alt="Attack on Titan" class="product-image">
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
 
       <div class="product-details">
-        <h1>Attack on Titan Volume 1</h1>
-        <p><strong>Author Name:</strong></p>
-        <p><strong>Stock:</strong></p>
-        <p><strong>Sales:</strong></p>
-        <p class="price">PHP 100.00</p>
+        <h1>{{ product.name }}</h1>
+        <p><strong>Author Name:</strong> {{ product.author }}</p>
+        <p><strong>Stock:</strong> {{ product.stock }}</p>
+        <p><strong>Sales:</strong> {{ total_sales }}</p>
+        <p class="price">PHP {{ product.price }}</p>
       </div>
     </div>
 
@@ -28,31 +28,22 @@
       <thead>
         <tr>
           <th>Username</th>
-          <th>Full Name</th>
           <th>Quantity</th>
-          <th>Date Bought</th>
+          <th>Total Price</th>
         </tr>
       </thead>
       <tbody>
-        <!-- Empty rows to mimic the table style from your image -->
+        {% for sale in sales_history %}
         <tr>
-          <td>&nbsp;</td>
-          <td>&nbsp;</td>
-          <td>&nbsp;</td>
-          <td>&nbsp;</td>
+          <td>{{ sale.order.buyer.username }}</td>
+          <td>{{ sale.quantity }}</td>
+          <td>PHP {{ sale.total_price|floatformat:2 }}</td>
         </tr>
+        {% empty %}
         <tr>
-          <td>&nbsp;</td>
-          <td>&nbsp;</td>
-          <td>&nbsp;</td>
-          <td>&nbsp;</td>
+          <td colspan="4">No sales yet.</td>
         </tr>
-        <tr>
-          <td>&nbsp;</td>
-          <td>&nbsp;</td>
-          <td>&nbsp;</td>
-          <td>&nbsp;</td>
-        </tr>
+        {% endfor %}
       </tbody>
     </table>
   </div>
