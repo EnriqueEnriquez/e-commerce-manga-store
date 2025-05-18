@@ -18,7 +18,7 @@ body {
   position: relative;
   top: 45px;
   left: 56px;
-  font-size: 56px;
+  font-size: 70px !important;
   cursor: pointer;
   color: white; /* Makes the back arrow white */
   text-decoration: none; /* Removes the default underline */
