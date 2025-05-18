@@ -35,8 +35,7 @@
                         </svg>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
-                        <li><a class="dropdown-item">Full NameFull NameFull NameFull NameFull NameFull Name</a></li>
-                        <li><a class="dropdown-item">Birthday</a></li>
+                        <li><a class="dropdown-item">{{request.user.username}}</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item" id="logout" href="{% url 'logout' %}">Logout</a></li>
                     </ul>

@@ -81,6 +81,7 @@ def logout_view(request):
 
 @login_required
 def home_view(request):
+    list(messages.get_messages(request))
     products = Product.objects.all()
     return render(request, 'home.html', {'products': products})
 

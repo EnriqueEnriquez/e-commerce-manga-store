@@ -285,6 +285,10 @@ table tr {
     border-radius: 50%;
 }
 
+.popup .head .icon .box i {
+    padding-bottom: 15px;
+}
+
 .popup .body {
     padding: 20px; 
     text-align: center;
