@@ -7,8 +7,9 @@ body {
 }
 
 .container {
-  width: 88%;
-  margin: auto;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
   position: relative;
   color: white;
   margin-left: 145px;
@@ -60,7 +61,7 @@ body {
 .image-section {
   position: absolute;
   top: 45%;
-  right: 350px; /* adjust this value to move left/right */
+  right: 280px; /* adjust this value to move left/right */
   transform: translateY(-30%);
   display: flex;
   flex-direction: column;
@@ -114,15 +115,10 @@ body {
   margin-top: 15px;
 }
 
-.choose-btn {
-  background-color: #a13939;
-  border: none;
-  padding: 8px 20px;
-  margin-top: 10px;
-  color: white;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 1rem;
+.add-btn-container {
+  text-align: center; /* Centers the button relative to this container */
+  width: 100%; /* Takes up the full width of the parent */
+  margin-top: 10px; /* Adjust if necessary */
 }
 
 .add-btn {
@@ -135,12 +131,9 @@ body {
   margin-top: 10px;
   font-size: 1.25rem;
   cursor: pointer;
-  margin-right: 25px;
+  margin-right: 15px;
   text-align: center; /* Ensure the text is centered */
 }
 
-.add-btn-container {
-  text-align: center; /* Centers the button relative to this container */
-  width: 100%; /* Takes up the full width of the parent */
-  margin-top: 10px; /* Adjust if necessary */
-}
+
+
