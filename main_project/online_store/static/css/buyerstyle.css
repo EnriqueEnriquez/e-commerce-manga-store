@@ -1,22 +1,26 @@
 /* General Styling */
 body {
-    padding-top: 2vh;
+    display: flex;
+    flex-direction: column;
+    margin-top: 3vh;
     background-color: #0D1321;
-    min-height: 100vh;
     text-align: center;
-    align-items: center;
     font-family: Arial;
     color: white;
-    margin-inline: 30px;
-    margin-bottom: 36px;
+    max-width: 85%;
+    min-width: 50%;
+    margin: 0 auto;
+    margin-top: 20px;
+    margin-bottom: 50px !important;
 }
 
 /* Header Styling */
 header {
-    max-height: 100px;
+    max-height: 20rem;
     display: flex;
     justify-content: center; 
     align-items: center;
+    flex-shrink: inherit;
     padding: 10px; 
 }
 
@@ -46,7 +50,8 @@ header {
 
 .navbar .form-control {
     margin-top: 10px;
-    width: 500px;
+    width: 30rem;
+    min-width: 20%;
     height: 40px;
     border-color: white;
     background-color: transparent;
@@ -112,8 +117,9 @@ header {
 }
 
 .ads img {
-    height: 300px;
-    width: 800px;
+    height: auto;
+    width: 50rem;
+    max-width: 100%;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
     border-radius: 10px;
 }
@@ -158,10 +164,9 @@ header {
 }
 
 .priceFilter {
-    margin-block: 20px;
     text-align: start;
+    margin-left: -10px;
     font-size: 18px;
-    margin-left: 60px;
 
 }
 
@@ -371,9 +376,34 @@ input[type="number"]::-webkit-outer-spin-button {
     display:flex;
     flex-direction: row;
     margin-top: 30px;
-    margin-inline: 100px;
+    margin-inline: 50px;
     justify-content: flex-start;
-    gap: 50px;
+    gap: 80px;
+    width: 100%;
+}
+
+@media (max-width: 1200px) {
+    .search {
+        gap: 200px;
+    }
+    .navbar .form-control {
+        width: 80% !important;
+    }
+}
+@media (max-width: 800px) {
+    .search{
+        flex-direction: column;
+    }
+    .search {
+        margin-inline: 1px;
+        width: 100vw;
+    }
+    .search-results {
+        padding-top: 2px;
+    }
+    .navbar .form-control {
+        gap: 2px;
+    }
 }
 
 .search .search-filter {
@@ -383,10 +413,6 @@ input[type="number"]::-webkit-outer-spin-button {
     align-items: flex-start;
     width: 27%;
     text-align: left;
-}
-
-.search-filter h1 .svg{
-    margin-right: 5px;
 }
 
 .search-filter h1 {
