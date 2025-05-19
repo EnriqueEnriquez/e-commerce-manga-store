@@ -30,6 +30,7 @@
         <tr>
           <th>Username</th>
           <th>Quantity</th>
+          <th>Shipping Address</th>
           <th>Total Price</th>
         </tr>
       </thead>
@@ -38,6 +39,7 @@
         <tr>
           <td>{{ sale.order.buyer.username }}</td>
           <td>{{ sale.quantity }}</td>
+          <td>{{ sale.order.buyer.address }}</td>
           <td>PHP {{ sale.total_price|floatformat:2 }}</td>
         </tr>
         {% empty %}

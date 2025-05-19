@@ -38,6 +38,7 @@ def signup_view(request):
     return render(request, 'register.html', {'form': form})
 
 def login_view(request):
+    error = None
     if request.method == 'POST':
         form = UserLoginForm(request.POST)
         if form.is_valid():
@@ -47,14 +48,13 @@ def login_view(request):
             if user is not None:
                 login(request, user)
                 if user.is_seller():
-                    return redirect('seller_home')  # Seller-specific homepage
-                else:
-                    return redirect('home')  # Buyer homepage
+                    return redirect('seller_home')
+                return redirect('home')
             else:
-                messages.error(request, 'Invalid username or password')
+                error = "Invalid username or password."
     else:
         form = UserLoginForm()
-    return render(request, 'login.html', {'form': form})
+    return render(request, 'login.html', {'form': form, 'error': error})
 
 @login_required
 def seller_home(request):
