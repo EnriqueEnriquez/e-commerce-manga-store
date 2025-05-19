@@ -52,22 +52,19 @@
                 <p><strong>Title:</strong> {{ product.name }}</p>
                 <p><strong>Category:</strong> {{ product.category.name|default:"No category" }}</p>
                 <p><strong>Current Stock:</strong> {{ product.stock }}</p>
-                <!-- <p><strong>Price:</strong> ${{ product.price }}</p>
-                <p><strong>Author:</strong> {{ product.author }}</p>
-                <p><strong>Description:</strong> {{ product.description|truncatewords:10 }}</p> -->
             </div>
 
             <div class="actions">
                 <button class="edit-btn" onclick="editProduct(
-    {{ product.id }},
-    '{{ product.name|escapejs }}',
-    '{{ product.author|escapejs }}',
-    {{ product.price }},
-    {{ product.stock }},
-    {{ product.category.id|default:'null' }},
-    event
-)">   
-<i class="bi bi-pencil-square"></i>
+                        '{{ product.id }}',
+                        '{{ product.name|escapejs }}',
+                        '{{ product.author|escapejs }}',
+                        '{{ product.price }}',
+                        '{{ product.stock }}',
+                        '{{ product.category.id|default:'null' }}',
+                        event
+                    )">
+                    <i class="bi bi-pencil-square"></i>
                 </button>
                 <button class="delete-btn" onclick="deleteProduct({{ product.id }}, event)">
                     <i class="bi bi-trash"></i>
@@ -78,7 +75,7 @@
         <div class="no-products">
             <p style="text-align: center; margin-top: 2rem;">No products available.</p>
             <p style="text-align: center;">
-                <a href="{% url 'add_product_page' %}" class="btn btn-primary">Add your first product</a>
+            <a href="{% url 'add_product_page' %}" class="btn btn-primary">Add your first product</a>
             </p>
         </div>
         {% endfor %}

@@ -24,6 +24,8 @@ header {
     margin-right: 10px;
 }
 
+
+
 .container {
     max-width: 80%;
     display: flex;
@@ -36,23 +38,60 @@ header {
 
 /* Registration Styling */
 .register {
-    width: 60%;
+    max-width: 100%;
+    min-width: 60%;
+    width: 50rem;
     padding: 20px;
-    font-size: calc(10px + 4vmin);
+    font-size: calc(10px + 1rem);
 }
 
 .input-group {
     padding: 10px;
+    
+}
+
+.form-control {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #2C3E50;
+    border-radius: 0 6px 6px 0;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    background-color: #1A2331;
+    color: #f0EBD8;
+}
+
+.form-control:focus {
+    border-color: #748CAB;
+    outline: 0;
+    box-shadow: 0 0 0 2px rgba(116, 140, 171, 0.25);
+}
+
+.form-control::placeholder {
+    color: #8D99A6;
+}
+
+.input-group-text {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    background-color: #1F2D3D;
+    border: 1px solid #2C3E50;
+    border-right: none;
+    border-radius: 6px 0 0 6px;
+    color: #f0EBD8;
 }
 
 #showPassword{
-    font-size: calc(2px + 2vmin);
+    font-size: calc(2px + 1rem);
     cursor: default;
+    margin-bottom: 100rem;
 }
 
 #redirect {
     color: #ac4647;
-    font-size: calc(3px + 3vmin);
+    font-size: calc(6px + 1rem);
+    transition: color 0.2s ease;
     cursor: pointer;
     text-decoration: none;
 }
@@ -65,17 +104,27 @@ header {
 button {
     background-color: #531516;
     margin: 5px;
-    height: 8vmin;
-    width: 24vmin;
+    height: 3rem;
+    width: 10rem;
     text-align: center;
-    font-size: calc(5px + 3vmin);
+    font-size: calc(7px + 1rem);
     border: none;
-    border-radius: 10px;
+    border-radius: 7px;
     cursor: pointer;
     color: white;
     transition: background-color 0.3s ease;
+    margin-top: 3rem;
+    margin-bottom: .5rem;
 }
 
 button:hover {
-    background-color: #748CAB !important;
+    background-color: #ac4647 !important;
+    text-decoration: underline;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease;
 }

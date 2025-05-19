@@ -47,7 +47,6 @@ class Category(models.Model):
 class Product(models.Model):
     seller = models.ForeignKey(User, on_delete=models.CASCADE, related_name='products')
     name = models.CharField(max_length=200)
-    description = models.TextField()
     author = models.CharField(max_length=200, default='Unknown')
     price = models.DecimalField(max_digits=10, decimal_places=2)
     category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, related_name='products')

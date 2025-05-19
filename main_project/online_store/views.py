@@ -108,7 +108,6 @@ def create_product(request):
         product = Product.objects.create(
             seller=request.user,
             name=data.get('name'),
-            description=data.get('description'),
             price=data.get('price'),
             category=category,
             stock=data.get('stock', 0)
@@ -135,7 +134,6 @@ def update_product(request, product_id):
         data = json.loads(request.body)
         
         product.name = data.get('name', product.name)
-        product.description = data.get('description', product.description)
         product.price = data.get('price', product.price)
         product.stock = data.get('stock', product.stock)
         
@@ -183,7 +181,6 @@ def get_product_detail(request, product_id):
         data = {
             'id': product.id,
             'name': product.name,
-            'description': product.description,
             'price': str(product.price),
             'stock': product.stock,
             'category': product.category.name if product.category else None,
@@ -479,7 +476,6 @@ def create_product_view(request):
                 seller=request.user,
                 name=request.POST.get('name'),
                 author=request.POST.get('author'),
-                description=request.POST.get('description'),
                 price=request.POST.get('price'),
                 category=category,
                 stock=request.POST.get('stock', 0)
