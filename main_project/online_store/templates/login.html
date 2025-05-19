@@ -40,8 +40,8 @@
 </script>
 
 {% if error %}
-<script>
-    alert("{{ error }}");
-</script>
+<div class="error-message">
+    {{ error }}
+</div>
 {% endif %}
 {% endblock %}
