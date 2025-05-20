@@ -12,7 +12,7 @@
                     <path fill-rule="evenodd" d="M14 14s-1-1.5-6-1.5S2 14 2 14s1-4 6-4 6 4 6 4z"/>
                 </svg>
             </span>
-            <input type="text" name="username" class="form-control" placeholder="Username" required>
+            <input type="text" name="username" class="form-control" value="{{ form.username.value|default:'' }}" placeholder="Username" required>
         </div>
 
         <!-- Input Password -->
@@ -23,7 +23,7 @@
                     <path d="M9.5 6.5a1.5 1.5 0 0 1-1 1.415l.385 1.99a.5.5 0 0 1-.491.595h-.788a.5.5 0 0 1-.49-.595l.384-1.99a1.5 1.5 0 1 1 2-1.415"/>
                 </svg>
             </span>
-            <input type="password" name="password" class="form-control" id="userPassword" placeholder="Enter your password" required>
+            <input type="password" name="password" class="form-control" id="userPassword" value="{{ form.password.value|default:'' }}" placeholder="Enter your password" required>
         </div>
 
         <span id="showPassword"><input type="checkbox" onclick="showPassword()"> Show Password </span><br>

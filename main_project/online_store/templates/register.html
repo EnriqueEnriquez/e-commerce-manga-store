@@ -27,18 +27,18 @@
                             <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
                         </svg>
                     </span>
-                    <input type="text" name="username" id="username" class="form-control" placeholder="Username" required>
+                    <input type="text" name="username" id="username" class="form-control" value="{{ form.username.value|default:'' }}" placeholder="Username" required>
                 </div>
             </div>
             
             <div class="form-row">
                 <div class="form-group">
                     <label for="first_name">First Name</label>
-                    <input type="text" name="first_name" id="first_name" class="form-control" placeholder="First Name" required>
+                    <input type="text" name="first_name" id="first_name" class="form-control" value="{{ form.first_name.value|default:'' }}" placeholder="First Name" required>
                 </div>
                 <div class="form-group">
                     <label for="last_name">Last Name</label>
-                    <input type="text" name="last_name" id="last_name" class="form-control" placeholder="Last Name" required>
+                    <input type="text" name="last_name" id="last_name" class="form-control" value="{{ form.last_name.value|default:'' }}" placeholder="Last Name" required>
                 </div>
             </div>
             
@@ -47,26 +47,26 @@
                 <div class="date-input-group">
                     <div class="date-input">
                         <select name="month" class="form-control" required>
-                            <option value="" disabled selected>Month</option>
+                            <option value="" disabled {% if not form.data.month %}selected{% endif %}>Month</option>
                             {% for i in "123456789012" %}
-                                {% if forloop.counter <= 12 %}
-                                <option value="{{ forloop.counter }}">{{ forloop.counter }}</option>
-                                {% endif %}
+                                {% with val=forloop.counter|stringformat:"d" %}
+                                <option value="{{ val }}" {% if form.data.month == val %}selected{% endif %}>{{ val }}</option>
+                                {% endwith %}
                             {% endfor %}
                         </select>
                     </div>
                     <div class="date-input">
                         <select name="day" class="form-control" required>
-                            <option value="" disabled selected>Day</option>
-                            {% for i in "1234567890123456789012345678901" %}
-                                {% if forloop.counter <= 31 %}
-                                <option value="{{ forloop.counter }}">{{ forloop.counter }}</option>
-                                {% endif %}
-                            {% endfor %}
+                            <option value="" disabled {% if not request.POST.day %}selected{% endif %}>Day</option>
+                                {% for i in "1234567890123456789012345678901" %}
+                                    {% if forloop.counter <= 31 %}
+                                    <option value="{{ forloop.counter }}" {% if request.POST.day == forloop.counter|stringformat:"s" %}selected{% endif %}>{{ forloop.counter }}</option>
+                                    {% endif %}
+                                {% endfor %}
                         </select>
                     </div>
                     <div class="date-input">
-                        <input type="number" name="year" class="form-control" placeholder="Year" min="1900" max="2025" required>
+                        <input type="number" name="year" class="form-control" value="{{ form.year.value|default:'' }}" placeholder="Year" min="1900" max="2025" required>
                     </div>
                 </div>
             </div>
@@ -79,7 +79,7 @@
                             <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/>
                         </svg>
                     </span>
-                    <input type="email" name="email" id="email" class="form-control" placeholder="name@example.com" required>
+                    <input type="email" name="email" id="email" class="form-control" value="{{ form.email.value|default:'' }}" placeholder="name@example.com" required>
                 </div>
             </div>
 
@@ -92,7 +92,7 @@
                             <path d="M9.5 6.5a1.5 1.5 0 0 1-1 1.415l.385 1.99a.5.5 0 0 1-.491.595h-.788a.5.5 0 0 1-.49-.595l.384-1.99a1.5 1.5 0 1 1 2-1.415"/>
                         </svg>
                     </span>
-                    <input type="password" name="password1" class="form-control" id="userPassword" placeholder="Enter your password" required>
+                    <input type="password" name="password1" class="form-control" id="userPassword" value="{{ form.password1.value|default:'' }}" placeholder="Enter your password" required>
                 </div>
                 <div class="password-toggle">
                     <input type="checkbox" id="showPasswordToggle" onclick="showPassword()"> 
@@ -109,7 +109,7 @@
                             <path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0"/>
                         </svg>
                     </span>
-                    <input type="password" name="password2" class="form-control" id="confirmPassword" placeholder="Confirm your password" required>
+                    <input type="password" name="password2" class="form-control" id="confirmPassword" value="{{ form.password2.value|default:'' }}" placeholder="Confirm your password" required>
                 </div>
                 <div class="password-toggle">
                     <input type="checkbox" id="showConfirmPasswordToggle" onclick="showConfirmPassword()"> 
@@ -132,7 +132,7 @@
                             <path d="M8 .5l-6 6V15h4v-4h4v4h4V6.5l-6-6zM7 1.707L1 7.707V14h3v-4h4v4h3V7.707L9 1.707V3h1V.5h-1v1.207z"/>
                         </svg>
                     </span>
-                    <input type="text" name="address" id="address" class="form-control" placeholder="Enter your address" required>
+                    <input type="text" name="address" id="address" class="form-control" value="{{ form.address.value|default:'' }}" placeholder="Enter your address" required>
                 </div>
             </div>
             

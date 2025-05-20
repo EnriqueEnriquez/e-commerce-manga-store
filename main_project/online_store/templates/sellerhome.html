@@ -31,16 +31,26 @@
         </div>
     </form>
 
+
     <!-- Add Product -->
     <div class="add-product">
-        <button onclick="location.href='{% url 'add_product_page' %}'"><span>+</span></button>
+        <a href = "{% url 'add_product_page' %}"><button><span>+</span></button></a>
         <p>Add Product</p>
     </div>
+
+    <!-- Display messages if any -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} custom-alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
 
     <!-- Product List -->
     <div class="product-list">
         {% for product in products %}
-        <div class="product-card" onclick="redirectToProductInfo({{ product.id }}, event)">
+        <div class="product-card" onclick="redirectToProductInfo('{{ product.id }}', event)">
             <div class="product-img-container">
             {% if product.image %}
                 <img class="product-img" src="{{ product.image.url }}" alt="{{ product.name }}">
@@ -66,7 +76,7 @@
                     )">
                     <i class="bi bi-pencil-square"></i>
                 </button>
-                <button class="delete-btn" onclick="deleteProduct({{ product.id }}, event)">
+                <button class="delete-btn" onclick="deleteProduct('{{ product.id }}', event)">
                     <i class="bi bi-trash"></i>
                 </button>
             </div>
