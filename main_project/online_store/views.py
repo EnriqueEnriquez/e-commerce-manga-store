@@ -32,6 +32,8 @@ def signup_view(request):
         if form.is_valid():
             user = form.save()
             login(request, user)
+            if user.is_seller():
+                return redirect('seller_home')
             return redirect('home')
     else:
         form = UserSignupForm()
