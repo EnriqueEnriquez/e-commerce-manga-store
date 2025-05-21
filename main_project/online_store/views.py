@@ -83,6 +83,8 @@ def logout_view(request):
 
 @login_required
 def home_view(request):
+    if not request.user.is_buyer():
+        return redirect('seller_home')
     list(messages.get_messages(request))
     products = Product.objects.all()
     return render(request, 'home.html', {'products': products})
@@ -194,11 +196,15 @@ def get_product_detail(request, product_id):
 
 @login_required   
 def product_view(request, id):
+    if not request.user.is_buyer():
+        return redirect('seller_home')
     product = get_object_or_404(Product, id=id)
     return render(request, 'product.html', {'product': product})
 
 @login_required
 def search_products(request):
+    if not request.user.is_buyer():
+        return redirect('seller_home')
     query = request.GET.get('search') 
     selected_categories = request.GET.getlist('category')
     min_price = request.GET.get('min_price')
@@ -260,6 +266,9 @@ def seller_search_products(request):
 
 @login_required
 def price_filter(request):
+    if not request.user.is_buyer():
+        return redirect('seller_home')
+    
     min_price = request.GET.get('min')
     max_price = request.GET.get('max')
     products = Product.objects.all()
@@ -276,6 +285,9 @@ def price_filter(request):
 # ---- Cart ----
 @login_required
 def cart_view(request): 
+    if not request.user.is_buyer():
+        return redirect('seller_home')
+    
     cart_items = CartItem.objects.filter(buyer=request.user)
 
     total_quantity = sum(item.quantity for item in cart_items)
@@ -291,6 +303,9 @@ def cart_view(request):
 
 @login_required
 def add_cart(request):
+    if not request.user.is_buyer():
+        return redirect('seller_home')
+    
     if request.method == 'POST': 
         product_id = request.POST.get('product_id')
         quantity = int(request.POST.get('quantity'))
@@ -323,6 +338,9 @@ def add_cart(request):
 
 @login_required
 def update_cart_item(request, cart_item_id, action): 
+    if not request.user.is_buyer():
+        return redirect('seller_home')
+    
     cart_item = get_object_or_404(CartItem, id=cart_item_id, buyer=request.user)
 
     if action == 'increase': 
@@ -339,6 +357,9 @@ def update_cart_item(request, cart_item_id, action):
         
 @login_required
 def delete_cart_item(request, cart_item_id): 
+    if not request.user.is_buyer():
+        return redirect('seller_home')
+    
     cart_item = get_object_or_404(CartItem, id=cart_item_id, buyer=request.user)
     cart_item.delete()
     return redirect('cart')
@@ -347,6 +368,8 @@ def delete_cart_item(request, cart_item_id):
 
 @login_required
 def checkout(request): 
+    if not request.user.is_buyer():
+        return redirect('seller_home')
     cart_items = CartItem.objects.filter(buyer=request.user)
 
     if not cart_items.exists():
@@ -377,6 +400,9 @@ def checkout(request):
     return render(request, 'checkout.html', context)
 
 def confirm_purchase(request): 
+    if not request.user.is_buyer():
+        return redirect('seller_home')
+    
     if request.method == 'POST': 
         cart_items = CartItem.objects.filter(buyer=request.user)
 
@@ -406,6 +432,9 @@ def confirm_purchase(request):
     return redirect('checkout')
         
 def order_success(request):
+    if not request.user.is_buyer():
+        return redirect('seller_home')
+    
     return render(request, 'order_success.html')
 
 
