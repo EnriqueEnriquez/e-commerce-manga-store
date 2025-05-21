@@ -64,7 +64,7 @@
                 <p><strong>Current Stock:</strong> {{ product.stock }}</p>
             </div>
 
-            <div class="actions">
+            <div class="actions"> <!--null red squiggly line error is ignored since the project still runs-->
                 <button class="edit-btn" onclick="editProduct(
                         '{{ product.id }}',
                         '{{ product.name|escapejs }}',
