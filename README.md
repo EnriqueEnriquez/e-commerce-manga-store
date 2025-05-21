@@ -1,2 +1,2 @@
-# cmsc-121-manga-store
-Install for routers: npm install react-router-dom
+# KomikkuCove
+Welcome to KomikkuCove, where every panel tells a story!
